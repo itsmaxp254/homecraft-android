@@ -891,6 +891,19 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
         command(JSONObject().put("op", "updateClip").put("clipId", clipId).put("patch", patch), gesture)
     }
 
+    /**
+     * Every look, effect and adjustment off every clip of the timeline, as one undo step - the
+     * clip tools' Reset: the whole video back to its own colours.
+     */
+    fun resetAllEffects() {
+        val clips = timeline?.rows?.flatMap { it.clips }.orEmpty()
+        for (c in clips) {
+            val chain = clipJson(c.id)?.optJSONArray("videoEffects") ?: continue
+            if (chain.length() == 0) continue
+            patch(c.id, JSONObject().put("videoEffects", JSONArray()), "reset-everything")
+        }
+    }
+
     /** Sets [clip]'s opacity, 0 to 1: on its key under the playhead where it is keyframed. */
     fun setOpacity(clip: ClipView, value: Double, gesture: String? = null) = setKeyed(clip, "opacity", value, gesture)
 

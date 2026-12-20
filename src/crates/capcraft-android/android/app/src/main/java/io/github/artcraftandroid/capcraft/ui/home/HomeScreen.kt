@@ -14,7 +14,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -499,6 +501,7 @@ fun HomeScreen(
                     0 -> EditTab(
                         projects = projects.orEmpty(),
                         onNewVideo = ::newVideo,
+                        onMenu = { menuFor = it },
                         onCaptions = ::editPhoto,
                         onShortcut = {
                             when (it.id) {
@@ -718,6 +721,7 @@ private fun EditTab(
     onCaptions: () -> Unit,
     onShortcut: (Shortcut) -> Unit,
     onOpen: (ProjectSummary) -> Unit,
+    onMenu: (ProjectSummary) -> Unit,
     onAllProjects: () -> Unit,
     onSearch: () -> Unit,
 ) {
@@ -763,7 +767,7 @@ private fun EditTab(
                     contentPadding = PaddingValues(start = 16.dp, end = 70.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    items(projects.take(12), key = { it.path }) { p -> StripTile(p) { onOpen(p) } }
+                    items(projects.take(12), key = { it.path }) { p -> StripTile(p, { onOpen(p) }, { onMenu(p) }) }
                 }
                 Box(
                     Modifier.align(Alignment.CenterEnd).padding(end = 16.dp).size(46.dp, 70.dp)
@@ -915,10 +919,15 @@ private fun CreateCard(label: String, modifier: Modifier, onClick: () -> Unit, g
 }
 
 /** A recent project in the strip: its cover, its name over the bottom. */
+/** A recent project in the strip; a long press opens its menu, where it can be deleted. */
 @Composable
-private fun StripTile(p: ProjectSummary, onClick: () -> Unit) {
+@OptIn(ExperimentalFoundationApi::class)
+private fun StripTile(p: ProjectSummary, onClick: () -> Unit, onLongClick: () -> Unit) {
     val cover = rememberCover(p)
-    Box(Modifier.size(70.dp).clip(RoundedCornerShape(6.dp)).background(Home.Tile).clickable(onClick = onClick)) {
+    Box(
+        Modifier.size(70.dp).clip(RoundedCornerShape(6.dp)).background(Home.Tile)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+    ) {
         cover?.let { Image(it.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
         Box(Modifier.fillMaxWidth().height(28.dp).align(Alignment.BottomCenter).background(Brush.verticalGradient(listOf(Color.Transparent, Color(0x99000000)))))
         Row(Modifier.align(Alignment.BottomStart).padding(horizontal = 5.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1253,7 +1262,7 @@ private fun MeTab(onLicences: () -> Unit, onAbout: () -> Unit, onCleared: (Strin
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
             SettingRow("Clear cache", cache?.let(::size) ?: "") { clearing = true }
             SettingRow("Licences", null, onLicences)
-            SettingRow("About CapCraft Forge", null, onAbout)
+            SettingRow("About Home Craft", null, onAbout)
             SettingRow("Version", version, null)
         }
     }
@@ -1316,10 +1325,10 @@ private const val ENGINE_URL = "https://github.com/jub0t/Concat"
 private fun AboutScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val version = remember { appVersion(context) }
-    Page("About CapCraft Forge", onBack) {
+    Page("About Home Craft", onBack) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(24.dp))
-            Text("CapCraft Forge", style = ink(26f, FontWeight.Bold))
+            Text("Home Craft", style = ink(26f, FontWeight.Bold))
             Spacer(Modifier.height(6.dp))
             Text("Version $version", style = ink(13f, color = Home.Muted))
             Spacer(Modifier.height(28.dp))
@@ -1390,7 +1399,7 @@ private fun clearCaches(context: android.content.Context): Long {
 private fun LicencesScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val files = listOf(
-        "NOTICE.md" to "CapCraft Forge and CapCraft",
+        "NOTICE.md" to "Home Craft and CapCraft",
         "CREDITS.md" to "Credits and changes in this build",
         "LICENSE.txt" to "GNU Affero General Public License",
         "THIRD_PARTY_NOTICES.md" to "Engine third-party notices",

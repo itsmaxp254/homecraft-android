@@ -1,0 +1,26 @@
+format = 2
+
+# HomeCraft's own preset, from the reference set. Written for HomeCraft for Android (AGPL-3.0-or-later).
+
+[effect]
+id = "homecraft.natural"
+name = "Natural"
+version = 1
+kind = "filter"
+category = "Presets"
+order = 1
+intensity = "amount"
+description = "Clean and true: a touch of contrast and colour, nothing more."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 100
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

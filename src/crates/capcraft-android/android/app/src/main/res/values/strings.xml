@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CapCraft Forge</string>
-    <string name="share_label">Edit in CapCraft Forge</string>
+    <string name="app_name">Home Craft</string>
+    <string name="share_label">Edit in Home Craft</string>
     <string name="widget_description">Start a video, a photo or a recording</string>
     <string name="widget_new">New video</string>
     <string name="widget_photo">Edit photo</string>

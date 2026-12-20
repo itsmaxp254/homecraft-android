@@ -208,9 +208,15 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
     var adjusting by remember(clip?.id) { mutableStateOf(false) }
 
     fun apply(p: PackageInfo?) {
-        if (onClip && clip != null) {
+        // A look belongs to a clip, not to a row of its own: with nothing selected it goes on the
+        // picture under the playhead. A layer row makes the grade a full-frame pass over the whole
+        // timeline, which is what made effects cost frames - and put them on the timeline at all.
+        val target = clip ?: vm.timeline?.rows?.firstOrNull()?.clips?.firstOrNull { c ->
+            vm.playhead >= c.startUs && vm.playhead < c.startUs + c.durationUs
+        }
+        if (target != null && !layerSelected) {
             val key = if (kind == "audio") "filters" else "videoEffects"
-            val json = vm.clipJson(clip.id)
+            val json = vm.clipJson(target.id)
             val chain = json?.optJSONArray(key) ?: JSONArray()
             val next = JSONArray()
             for (i in 0 until chain.length()) {
@@ -218,7 +224,7 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
                 if (link.optString("id") !in ids) next.put(link)
             }
             if (p != null) next.put(JSONObject().put("id", p.id).put("params", JSONObject()))
-            vm.patch(clip.id, JSONObject().put(key, next))
+            vm.patch(target.id, JSONObject().put(key, next), "apply-look")
         } else if (layerSelected && clip != null) {
             if (p == null) {
                 vm.edit { delete(listOf(clip.id)) }
@@ -226,8 +232,6 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
             } else {
                 vm.patch(clip.id, JSONObject().put("name", p.name).put("videoEffects", JSONArray().put(JSONObject().put("id", p.id).put("params", JSONObject()))))
             }
-        } else if (p != null) {
-            vm.addLayer(p.id, p.name)
         }
     }
 

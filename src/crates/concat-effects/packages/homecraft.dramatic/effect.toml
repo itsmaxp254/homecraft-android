@@ -1,0 +1,26 @@
+format = 2
+
+# HomeCraft's own preset, from the reference set. Written for HomeCraft for Android (AGPL-3.0-or-later).
+
+[effect]
+id = "homecraft.dramatic"
+name = "Dramatic"
+version = 1
+kind = "filter"
+category = "Presets"
+order = 15
+intensity = "amount"
+description = "Rich and heavy: deep contrast, dark corners, colour in the mids."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 100
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

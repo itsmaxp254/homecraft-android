@@ -453,6 +453,8 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
         }
         "motion" -> if (!picture) emptyList() else buildList {
             add(keyframes)
+            // last, apart: everything this video has on it, off
+            add(Tool("reset", "Reset", LucideIcons.RotateCcw) { vm.resetAllEffects() })
             if (video) {
                 add(Tool("stabilize", "Stabilize", LucideIcons.Vibrate) { vm.panel = Panel.Stabilize })
                 add(Tool("cameratracking", "Camera tracking", LucideIcons.Crosshair) { vm.panel = Panel.CameraTracking })
