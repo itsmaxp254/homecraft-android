@@ -1,4 +1,4 @@
-> **HomeCraft Forge is an unofficial, modified build of [HomeCraft for Android](https://github.com/artcraft-android/homecraft-android)**
+> **HomeCraft Forge is an unofficial, modified build of [HomeCraft for Android](https://github.com/artcraft-android/capcraft-android)**
 > by the ArtCraft Team, built on [Concat](https://github.com/jub0t/Concat) by Jareer Abdullah and the Concat contributors.
 > All credit for the original work goes to them. They do not maintain or endorse this build; please report its problems here.
 > See [CREDITS.md](CREDITS.md) and [CHANGELOG.md](CHANGELOG.md). Not affiliated with ByteDance or CapCut.
@@ -140,7 +140,7 @@ APK and install it over the one you have; your projects stay.
 
 ## What HomeCraft Forge adds
 
-Everything in [HomeCraft for Android](https://github.com/artcraft-android/homecraft-android) is here. On top of it, this build
+Everything in [HomeCraft for Android](https://github.com/artcraft-android/capcraft-android) is here. On top of it, this build
 adds the following; [CHANGELOG.md](CHANGELOG.md) dates each change.
 
 <sub>✅ tested on a phone · 🧪 built, phone test to come</sub>
