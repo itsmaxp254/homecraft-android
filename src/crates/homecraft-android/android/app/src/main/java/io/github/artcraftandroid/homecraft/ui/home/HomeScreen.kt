@@ -1314,10 +1314,10 @@ private fun Page(title: String, onBack: () -> Unit, content: @Composable () -> U
 }
 
 /** Where the source of this build lives. */
-private const val SOURCE_URL = "https://github.com/praveenkrishna16n-sys/homecraft-forge"
+private const val SOURCE_URL = "https://github.com/itsmaxp254/homecraft-android"
 
 /** The project this build is a modified version of, and the engine under it. */
-private const val ORIGINAL_URL = "https://github.com/artcraft-android/homecraft-android"
+private const val ORIGINAL_URL = "https://github.com/artcraft-android/capcraft-android"
 private const val ENGINE_URL = "https://github.com/jub0t/Concat"
 
 /** What HomeCraft is, who made the engine under it, and that it is nobody else's app. */

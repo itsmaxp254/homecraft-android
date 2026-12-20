@@ -127,7 +127,7 @@ internal enum class StockSite(val title: String, val kind: StockKind, val keyPag
 /** Photos from stock sites, searched from the import page. Only those at least full HD are shown. */
 internal object Stock {
     /** Names the app, and nobody who uses it. */
-    private const val AGENT = "HomeCraftForge/1.0 (https://github.com/artcraft-android/homecraft-android; Android video editor)"
+    private const val AGENT = "HomeCraft/1.0 (https://github.com/itsmaxp254/homecraft-android; Android video editor)"
     private const val FILE = "homecraft-stock"
 
     private fun prefs(context: Context) = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)

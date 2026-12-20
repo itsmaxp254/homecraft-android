@@ -158,7 +158,7 @@ private fun CrashReportDialog() {
                 val clipboard = context.getSystemService(android.content.ClipboardManager::class.java)
                 clipboard?.setPrimaryClip(android.content.ClipData.newPlainText("HomeCraft Forge crash", text))
                 runCatching {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/android-forge/homecraft-forge/discussions/new?category=q-a")))
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/itsmaxp254/homecraft-android/issues")))
                 }
                 close()
             }) { Text("Copy and report") }
