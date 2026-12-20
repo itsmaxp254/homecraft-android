@@ -1646,6 +1646,13 @@ where
                     }
                 }
 
+                // The play flag is shared and authoritative: a pause lands on this buffer even
+                // when its message is still queued behind a fast scrub's backlog. Without this,
+                // the buffers already in the channel kept playing for seconds after a stop.
+                if !shared.playing.load(Ordering::Relaxed) {
+                    playing = false;
+                }
+
                 if !playing {
                     // A paused seek must reach the shared clock - the playing
                     // store below never runs. Only on an actual seek, so this
