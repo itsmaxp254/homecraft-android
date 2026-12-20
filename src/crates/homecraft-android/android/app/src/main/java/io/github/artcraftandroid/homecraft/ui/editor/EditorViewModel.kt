@@ -85,6 +85,8 @@ sealed interface Panel {
     data object Draw : Panel
     data object Tracking : Panel
     data object Enhance : Panel
+    /** The shop's name, colours and logo, and the templates it posts with. */
+    data object Brand : Panel
     data object Quality : Panel
     data object Captions : Panel
     data class Speech(val clipId: String?) : Panel

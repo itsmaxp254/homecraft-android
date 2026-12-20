@@ -127,6 +127,7 @@ fun PanelHost(vm: EditorViewModel) {
                 Panel.Draw -> DrawPanel(vm)
                 Panel.Tracking -> TrackingPanel(vm)
                 Panel.Enhance -> EnhancePanel(vm)
+                Panel.Brand -> BrandKitPanel(vm)
                 Panel.Captions -> AutoCaptionsSheet(vm)
                 Panel.Lyrics -> AutoCaptionsSheet(vm, lyrics = true)
                 is Panel.Speech -> SpeechPanel(vm, captions = false, clipId = p.clipId)
