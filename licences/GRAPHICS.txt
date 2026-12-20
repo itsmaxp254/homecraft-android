@@ -1,7 +1,7 @@
 The graphics library. Brand logos are their owners' trademarks and stay so.
 
 Video (own): 257 graphics, AGPL-3.0-or-later
-Copyright (c) CapCraft contributors
+Copyright (c) HomeCraft contributors
 
 Emoji (fluent-emoji-flat): 3139 graphics, MIT
 Copyright (c) Microsoft Corporation - https://github.com/microsoft/fluentui-emoji

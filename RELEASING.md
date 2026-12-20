@@ -4,7 +4,7 @@ Not legal advice. Work through this for every release.
 
 ## Before the first release
 - [ ] Ask the original authors (see the issue this build's maintainer opens there).
-- [x] A name: CapCraft Forge. It still has CapCraft in it: ask the original authors, or change it.
+- [x] A name: HomeCraft Forge. It still has HomeCraft in it: ask the original authors, or change it.
 - [x] An icon of its own, and no use of CapCut's.
 - [x] An application id of its own in `app/build.gradle.kts`: another key cannot update the original's app.
 - [x] A signing key of its own, backed up, never committed; its values as the release workflow's secrets.

@@ -216,7 +216,7 @@ except the first:
   has been downloaded.
 - Google's MediaPipe Selfie Multiclass Segmentation (Apache-2.0), from
   https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass,
-  converted to ONNX by CapCraft Forge and compiled into `concat-vision`;
+  converted to ONNX by HomeCraft Forge and compiled into `concat-vision`;
   see `src/crates/concat-vision/models/NOTICE.md`. Not a cutout: Retouch's
   skin, the face's and the body's.
 - Robust Video Matting, the MobileNetV3 variant, by Peter Lin and others
@@ -232,17 +232,17 @@ except the first:
   (Apache-2.0), downloaded on first use. The brushes' model.
 - YOLOX-S (https://github.com/Megvii-BaseDetection/YOLOX, Apache-2.0,
   Megvii), in the ONNX export its releases publish, downloaded on first use.
-  Finds the people and things in a photo. Used by CapCraft Forge.
+  Finds the people and things in a photo. Used by HomeCraft Forge.
 - MI-GAN (https://github.com/Picsart-AI-Research/MI-GAN, code and weights
   MIT, Picsart AI Research), in the ONNX export one of its authors publishes
   at https://huggingface.co/andraniksargsyan/migan (MIT), downloaded on first
-  use. Fills in what was behind a thing removed. Used by CapCraft Forge.
+  use. Fills in what was behind a thing removed. Used by HomeCraft Forge.
 - Depth Anything V2 Small (https://github.com/DepthAnything/Depth-Anything-V2,
   Apache-2.0; the Base and Large models are under other terms and not used),
   in the int8 ONNX export at
   https://huggingface.co/onnx-community/depth-anything-v2-small (Apache-2.0),
   downloaded on first use. Reads how near each part of a photo is, for light
-  in Atmosphere that casts shadows as the scene would. Used by CapCraft Forge.
+  in Atmosphere that casts shadows as the scene would. Used by HomeCraft Forge.
 
 Downloaded models live in the app's data directory under `cutout-models`
 and are never bundled; the three that are downloaded come from Concat's own
@@ -305,20 +305,20 @@ it on the GPU when the app first needs the card (`concat-host`'s
 
 ## Reel effects
 
-- The 51 reel effects in `src/crates/capcraft-reelfx` are a Rust port of
+- The 51 reel effects in `src/crates/homecraft-reelfx` are a Rust port of
   claude-video-effects by Vibha Ramprakash
   (https://github.com/Vibha-Ramprakash/claude-video-effects, MIT; the
-  licence text is `src/crates/capcraft-reelfx/LICENSE-claude-video-effects.txt`).
+  licence text is `src/crates/homecraft-reelfx/LICENSE-claude-video-effects.txt`).
   Defaults that imitated another company's interface or name are drawn as
   neutral cards instead.
 - YuNet face detector, face_detection_yunet_2023mar, from OpenCV Zoo
   (https://github.com/opencv/opencv_zoo, MIT), compiled into
   `concat-vision` (`models/yunet.onnx`). It finds the face the effects follow.
 - Space Mono Bold and Playfair Display (SIL Open Font License 1.1), in
-  `src/crates/capcraft-reelfx/fonts/` with their licence texts.
+  `src/crates/homecraft-reelfx/fonts/` with their licence texts.
 
 ## Film looks
 
-- The 13 `capcraft.film-*` packages in `src/crates/concat-effects/packages`
+- The 13 `homecraft.film-*` packages in `src/crates/concat-effects/packages`
   follow the recipes of color_grading_film_emulation by 0xzgbot
   (hermes-media-skill-pack, MIT), rewritten as Forge shaders.

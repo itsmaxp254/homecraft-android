@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft contributors
 
 //! A part of a picture at the size a model wants it: averaged where that is
 //! smaller, so nothing small is skipped, and read between pixels where it is

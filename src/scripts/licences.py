@@ -20,7 +20,7 @@ meta = json.loads(subprocess.run(
     cwd=src, check=True, capture_output=True, text=True).stdout)
 packages = {p["id"]: p for p in meta["packages"]}
 nodes = {n["id"]: n for n in meta["resolve"]["nodes"]}
-root = next(p["id"] for p in meta["packages"] if p["name"] == "capcraft-android")
+root = next(p["id"] for p in meta["packages"] if p["name"] == "homecraft-android")
 linked, todo = set(), [root]
 while todo:
     here = todo.pop()

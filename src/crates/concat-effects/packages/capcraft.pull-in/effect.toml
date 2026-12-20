@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's pull in. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's pull in. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.pull-in"
+id = "homecraft.pull-in"
 name = "Pull In"
 version = 1
 kind = "transition"

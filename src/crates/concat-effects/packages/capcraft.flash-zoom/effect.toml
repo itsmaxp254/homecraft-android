@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's flash zoom. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's flash zoom. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.flash-zoom"
+id = "homecraft.flash-zoom"
 name = "Flash Zoom"
 version = 1
 kind = "transition"

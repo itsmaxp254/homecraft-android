@@ -27,7 +27,7 @@ Segmentation model (256 × 256), from
 at commit `c7b7e9e0f1e73c10a12114379077b5257e60c25c`
 (`selfie_multiclass_256x256.tflite`, SHA-256
 `c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0`), licensed
-under the Apache License, Version 2.0. CapCraft Forge converted it to ONNX
+under the Apache License, Version 2.0. HomeCraft Forge converted it to ONNX
 with tf2onnx (opset 17) and stored its weights as half floats with
 onnxconverter-common, keeping float inputs and outputs; the conversion is
 under the same licence. It takes `[1, 256, 256, 3]` RGB floats in `0..=1`

@@ -27,9 +27,9 @@ mod resolve;
 #[cfg(test)]
 mod speed_curve_tests;
 
-/// CapCraft's Retouch package, which reads the skin masks when a clip has
+/// HomeCraft's Retouch package, which reads the skin masks when a clip has
 /// them; see `resolve::SkinJob`.
-pub(crate) const RETOUCH: &str = "capcraft.retouch";
+pub(crate) const RETOUCH: &str = "homecraft.retouch";
 
 use resolve::{
     BuiltTimeline, SkinJob, TransitionSpan, Treatment, animation_of, build_timeline, quantise, quantise_at,
@@ -310,7 +310,7 @@ pub struct ExportClip {
     #[serde(default)]
     pub mask_dir: String,
     /// Forge's reel effects on the clip, in seconds of the clip; see
-    /// `capcraft_reelfx`. Drawn on the clip's own frames with the person
+    /// `homecraft_reelfx`. Drawn on the clip's own frames with the person
     /// mask in `person_dir` and the face track in `face_file`.
     #[serde(default)]
     pub reel_fx: Vec<concat_project::model::ReelEffect>,

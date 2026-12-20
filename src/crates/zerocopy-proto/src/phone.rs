@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft Forge contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft Forge contributors
 
 //! The two roads, on the phone. See the crate's doc.
 

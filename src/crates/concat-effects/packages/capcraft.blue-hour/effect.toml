@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's own filter. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's own filter. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.blue-hour"
+id = "homecraft.blue-hour"
 name = "Blue Hour"
 version = 1
 kind = "filter"

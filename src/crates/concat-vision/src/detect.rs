@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft contributors
 
 //! The things in a picture - people first - each with a box round it, found
 //! by YOLOX (Apache-2.0, Megvii): eighty everyday kinds, the COCO ones.

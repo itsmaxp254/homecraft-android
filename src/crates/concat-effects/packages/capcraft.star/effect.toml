@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's star. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's star. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.star"
+id = "homecraft.star"
 name = "Star"
 version = 1
 kind = "transition"

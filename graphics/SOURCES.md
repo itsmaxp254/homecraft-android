@@ -4,7 +4,7 @@ What `build.py` packs into the app, and whose it is. Brand logos are their owner
 
 | Shelf | Graphics | Set | By | Licence |
 |---|---|---|---|---|
-| Video | 257 | own.py | CapCraft contributors | AGPL-3.0-or-later |
+| Video | 257 | own.py | HomeCraft contributors | AGPL-3.0-or-later |
 | Emoji | 3139 | [fluent-emoji-flat](https://www.npmjs.com/package/@iconify-json/fluent-emoji-flat) 1.2.6 | [Microsoft Corporation](https://github.com/microsoft/fluentui-emoji) | MIT |
 | Stickies | 200 | [streamline-stickies-color](https://www.npmjs.com/package/@iconify-json/streamline-stickies-color) 1.2.2 | [Streamline](https://github.com/webalys-hq/streamline-vectors) | CC-BY-4.0 |
 | Circles | 600 | [streamline-kameleon-color](https://www.npmjs.com/package/@iconify-json/streamline-kameleon-color) 1.2.3 | [Streamline](https://github.com/webalys-hq/streamline-vectors) | CC-BY-4.0 |

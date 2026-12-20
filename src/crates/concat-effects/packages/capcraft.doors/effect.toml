@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's doors. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's doors. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.doors"
+id = "homecraft.doors"
 name = "Doors"
 version = 1
 kind = "transition"

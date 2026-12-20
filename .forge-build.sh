@@ -19,8 +19,8 @@ fi
 echo "== building =="
 cd "$WSL_SRC/src"
 eval "$(scripts/mobile-env.sh aarch64-linux-android)"
-cd crates/capcraft-android/android
-sh gradlew assembleDebug -Pcapcraft.abis=arm64-v8a
+cd crates/homecraft-android/android
+sh gradlew assembleDebug -Phomecraft.abis=arm64-v8a
 
 mkdir -p /mnt/d/homecraft-build
 cp app/build/outputs/apk/debug/app-debug.apk /mnt/d/homecraft-build/forge-debug.apk

@@ -144,14 +144,14 @@ impl CutoutJob {
 }
 
 /// Forge's reel effects as the frame loop runs them: the clip's effects,
-/// drawn by `capcraft_reelfx` on each of its frames with the person its
+/// drawn by `homecraft_reelfx` on each of its frames with the person its
 /// masks keep in front and the face its track follows. An instant the
 /// person or the face has not been found at yet is drawn with nobody in
 /// front, the face a third of the way down the middle.
 pub(crate) struct FxJob {
     /// Where the clip starts on the timeline, in seconds.
     clip_start: f64,
-    runs: std::sync::Mutex<Vec<capcraft_reelfx::Run>>,
+    runs: std::sync::Mutex<Vec<homecraft_reelfx::Run>>,
     person: MaskStore,
     faces: concat_vision::faces::FaceTrack,
     /// From the frame the effects are given to the source the masks and
@@ -173,11 +173,11 @@ impl FxJob {
     /// The job for a clip with reel effects; `treated` as for
     /// [`CutoutJob::of`].
     pub(crate) fn of(clip: &ExportClip, treated: bool) -> Option<FxJob> {
-        let runs: Vec<capcraft_reelfx::Run> = clip
+        let runs: Vec<homecraft_reelfx::Run> = clip
             .reel_fx
             .iter()
             .filter_map(|e| {
-                let mut run = capcraft_reelfx::Run::new(&e.fx, e.start as f32, e.end as f32, e.options.clone())?;
+                let mut run = homecraft_reelfx::Run::new(&e.fx, e.start as f32, e.end as f32, e.options.clone())?;
                 run.strength = e.strength.iter().map(|&(t, k)| (t as f32, k as f32)).collect();
                 Some(run)
             })
@@ -285,7 +285,7 @@ impl FxJob {
             }
             let mut m = vec![0f32; w * h];
             let mapping = &self.mapping;
-            capcraft_reelfx::ctx::par_rows(&mut m, w, h, |y0, band| {
+            homecraft_reelfx::ctx::par_rows(&mut m, w, h, |y0, band| {
                 for (k, v) in band.iter_mut().enumerate() {
                     let (x, y) = (k % w, y0 + k / w);
                     let (u, s) = mapping.source_of((x as f32 + 0.5) / w as f32, (y as f32 + 0.5) / h as f32);
@@ -299,10 +299,10 @@ impl FxJob {
         let face = self.faces.at(seconds).and_then(|f| {
             let (x, y) = self.mapping.frame_of(f.x, f.y)?;
             let [left, _, right, _] = self.mapping.crop;
-            Some(capcraft_reelfx::Face { x, y, w: f.w / (1.0 - left - right).max(1e-3) })
+            Some(homecraft_reelfx::Face { x, y, w: f.w / (1.0 - left - right).max(1e-3) })
         });
         let mut rgba = frame.pixels().to_vec();
-        if !capcraft_reelfx::draw(&mut rgba, w, h, mask.as_deref().map(Vec::as_slice), face, &mut runs, t) {
+        if !homecraft_reelfx::draw(&mut rgba, w, h, mask.as_deref().map(Vec::as_slice), face, &mut runs, t) {
             return None;
         }
         Frame::from_rgba(frame.width(), frame.height(), rgba)
@@ -312,7 +312,7 @@ impl FxJob {
 /// Retouch's skin as the frame loop reads it: the skin model's masks of the
 /// clip's media, mapped onto the picture its passes see, as a map the
 /// Retouch shader reads through `reveal_order()` (see
-/// `capcraft.retouch/effect.wgsl`). A pixel is `1 + 254 × skin`, so the
+/// `homecraft.retouch/effect.wgsl`). A pixel is `1 + 254 × skin`, so the
 /// shader can tell a map from none, which reads 0 everywhere: an instant
 /// not analysed yet is retouched by colour, as before.
 pub(crate) struct SkinJob {

@@ -1,12 +1,12 @@
 format = 2
 
-# CapCraft's further adjustments, beside the engine's Adjust: brilliance,
+# HomeCraft's further adjustments, beside the engine's Adjust: brilliance,
 # clarity, grain, and hue, saturation and lightness for eight bands of
-# colour. Set from the Adjust tab, never listed. Written for CapCraft for
+# colour. Set from the Adjust tab, never listed. Written for HomeCraft for
 # Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.adjust-plus"
+id = "homecraft.adjust-plus"
 name = "More Adjustments"
 version = 1
 kind = "filter"

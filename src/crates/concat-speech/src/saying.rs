@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft contributors
 
 //! How English words are said, where spelling does not tell.
 //!

@@ -38,7 +38,7 @@ const MOVING_FOR: Duration = Duration::from_millis(500);
 /// How often a writer of copies looks again whether the picture has stopped.
 /// The copies and the picture are read off the same chip and the same cores:
 /// three 4K decoders at once left the one that was playing a third of its
-/// frames, and a 4K scrub copy written beside a play (CapCraft Forge, on a
+/// frames, and a 4K scrub copy written beside a play (HomeCraft Forge, on a
 /// Snapdragon phone) left it one or two frames a second where it played sixty
 /// alone. So a writer does not slow down while a picture plays: it stops.
 const GIVEN_WAY: Duration = Duration::from_millis(50);

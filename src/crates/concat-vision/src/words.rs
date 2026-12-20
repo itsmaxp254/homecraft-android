@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft contributors
 
 //! Words in a picture, read: PaddleOCR's (Apache-2.0) PP-OCRv3 finds the
 //! lines and its English PP-OCRv5 reads them, both small and on the phone.

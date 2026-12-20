@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft contributors
 
 //! Taking things out of a picture: what was behind them made up from what is
 //! round them, by MI-GAN (MIT, Picsart AI Research). Each gap is filled from

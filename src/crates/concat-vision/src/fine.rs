@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft contributors
 
 //! Fine things cut from what is behind them - bare branches from the sky, a
 //! fence, wires - down to a twig thinner than a pixel. No model finds those;

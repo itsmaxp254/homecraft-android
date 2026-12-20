@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's soft mix. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's soft mix. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.soft-mix"
+id = "homecraft.soft-mix"
 name = "Soft Mix"
 version = 1
 kind = "transition"

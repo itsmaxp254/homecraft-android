@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's dip to white. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's dip to white. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.fade-white"
+id = "homecraft.fade-white"
 name = "Fade White"
 version = 1
 kind = "transition"

@@ -171,7 +171,7 @@ impl Cutouts {
         let mut wanted: Vec<(String, AnalyseRequest)> = Vec::new();
         for clip in &project.active().clips {
             if !clip.kind.is_visual()
-                || !clip.video_effects.iter().any(|link| link.id == "capcraft.retouch")
+                || !clip.video_effects.iter().any(|link| link.id == "homecraft.retouch")
             {
                 continue;
             }

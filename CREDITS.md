@@ -1,11 +1,11 @@
 # Credits
 
-CapCraft Forge is an unofficial, modified build of [CapCraft for Android](https://github.com/artcraft-android/capcraft-android).
+HomeCraft Forge is an unofficial, modified build of [HomeCraft for Android](https://github.com/artcraft-android/homecraft-android).
 Its authors do not maintain or endorse this build. Please report its problems in this repository, not in theirs.
 
 ## The original work
 
-- **CapCraft for Android**: the ArtCraft Team and the CapCraft contributors, AGPL-3.0-or-later. Nearly all of this app is
+- **HomeCraft for Android**: the ArtCraft Team and the HomeCraft contributors, AGPL-3.0-or-later. Nearly all of this app is
   theirs. The commits in this repository's history name each author.
 - **[Concat](https://github.com/jub0t/Concat)**, the engine under it: Jareer Abdullah (jub0t) and the Concat contributors,
   AGPL-3.0-or-later.
@@ -16,7 +16,7 @@ FFmpeg (LGPL-2.1-or-later); whisper.cpp and ggml (MIT); ONNX Runtime (MIT); sher
 espeak-ng (GPL-3.0-or-later) and piper-phonemize (MIT); UniFFI (MPL-2.0); JNA, Kotlin, AndroidX and Jetpack Compose
 (Apache-2.0); Lucide icons (ISC); Material Symbols (Apache-2.0); the fonts; and the models downloaded on request. Who made
 each, and its licence, is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
-[NOTICE.md](src/crates/capcraft-android/NOTICE.md) and [licences/](licences).
+[NOTICE.md](src/crates/homecraft-android/NOTICE.md) and [licences/](licences).
 
 Fonts not in the app are downloaded when wanted from Google Fonts' repository (SIL Open Font License; Kosugi Maru Apache-2.0).
 Remove objects uses YOLOX (Megvii, Apache-2.0), SlimSAM (Apache-2.0) and MI-GAN (Picsart AI Research, MIT), each downloaded
@@ -37,14 +37,14 @@ Stock photos are their makers', fetched by the user from Wikimedia Commons, NASA
 ## Changes in this build
 
 4K playback from proxies, and ten-bit HEVC on the phone's video chip, are by egagofur
-(artcraft-android/capcraft-android#29), offered to the original project and not merged there yet; the commits are egagofur's.
+(artcraft-android/homecraft-android#29), offered to the original project and not merged there yet; the commits are egagofur's.
 FFmpeg is built with that pull request's patch, `0001` in `src/scripts/ffmpeg-patches`; `0002` there, ten-bit encoding on the
 phone's video chip, is this build's own, under FFmpeg's licence (LGPL-2.1-or-later).
 
 The rest is by praveenkrishna16n-sys, with Claude Code, in November 2026; see [CHANGELOG.md](CHANGELOG.md). Most of the fixes are
 offered to the original project as pull requests.
 
-Thanks to those who reported what they fix: Class9123 (artcraft-android/capcraft-android#45) and XPERTER-sysnand (#41).
+Thanks to those who reported what they fix: Class9123 (artcraft-android/homecraft-android#45) and XPERTER-sysnand (#41).
 
 ## Photographs and film
 
@@ -79,4 +79,4 @@ moves before one's own go in. Encore's:
 The README's Home screenshot shows a frame of [Big Buck Bunny](https://peach.blender.org), © 2008 Blender Foundation,
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), as the app shows it. The film is not part of this app.
 
-Neither CapCraft nor CapCraft Forge is affiliated with, endorsed by or connected to ByteDance or CapCut.
+Neither HomeCraft nor HomeCraft Forge is affiliated with, endorsed by or connected to ByteDance or CapCut.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft Forge contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft Forge contributors
 
 //! Where the face is: OpenCV's YuNet face detector (MIT, compiled in; see
 //! `models/NOTICE.md`) and the track of a media file's face kept between

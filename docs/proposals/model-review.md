@@ -11,7 +11,7 @@ Two questions:
 ## Summary
 
 - **Depth: Forge already runs Depth Anything V2.** Relight and Atmosphere's light use Depth Anything V2 **Small**
-  (int8 ONNX, 27 MB, `concat-vision/src/models.rs`, `capcraft-android/src/depthlight.rs`). Small is the only V2 size
+  (int8 ONNX, 27 MB, `concat-vision/src/models.rs`, `homecraft-android/src/depthlight.rs`). Small is the only V2 size
   under Apache-2.0. Base, Large and Giant are **CC-BY-NC-4.0**: non-commercial, so a free AGPL app cannot ship them or
   let users download them through it. **No change.** One candidate for later: *Video Depth Anything* (Small, Apache-2.0)
   for depth that doesn't flicker from frame to frame on video. Today Forge reads depth from one still, so it doesn't flicker.

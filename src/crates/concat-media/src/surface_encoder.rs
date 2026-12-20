@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft Forge contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft Forge contributors
 
 //! Android MediaCodec surface encoder. Frames are submitted through an
 //! ANativeWindow; no RGBA frame is read back to CPU memory. HEVC Main10 and

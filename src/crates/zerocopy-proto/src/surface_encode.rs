@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft Forge contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft Forge contributors
 
 //! A prototype for rendering directly into Android MediaCodec's input surface.
 //!

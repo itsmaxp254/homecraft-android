@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's swing. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's swing. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.swing-cut"
+id = "homecraft.swing-cut"
 name = "Swing"
 version = 1
 kind = "transition"

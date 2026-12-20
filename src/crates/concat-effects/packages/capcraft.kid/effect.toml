@@ -1,7 +1,7 @@
-# CapCraft's own audio effect. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's own audio effect. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.kid"
+id = "homecraft.kid"
 name = "Kid"
 kind = "audio"
 category = "Voice"

@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's ripple. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's ripple. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.ripple"
+id = "homecraft.ripple"
 name = "Ripple"
 version = 1
 kind = "transition"

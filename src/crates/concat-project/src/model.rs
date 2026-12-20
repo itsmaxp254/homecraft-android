@@ -2113,12 +2113,12 @@ impl LineHead {
 ///
 /// `start` and `end` are seconds from the clip's start on the timeline, so
 /// the effect moves with the clip. `options` are the effect's own settings,
-/// all text, as `capcraft-reelfx` reads them ("text", "color", "zoom" ...).
+/// all text, as `homecraft-reelfx` reads them ("text", "color", "zoom" ...).
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[derive(Clone, PartialEq, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ReelEffect {
-    /// The effect's name, as `capcraft_reelfx::EFFECTS` lists it.
+    /// The effect's name, as `homecraft_reelfx::EFFECTS` lists it.
     pub fx: String,
     /// When it begins, in seconds from the clip's start.
     pub start: f64,
@@ -2952,7 +2952,7 @@ pub struct Clip {
     #[serde(deserialize_with = "wire::maybe")]
     pub background: Option<Background>,
     /// Forge's reel effects on this clip, in the order they are drawn: each
-    /// a named effect over a stretch of the clip, drawn by `capcraft-reelfx`
+    /// a named effect over a stretch of the clip, drawn by `homecraft-reelfx`
     /// on the clip's own picture with the person and the face it tracks.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub reel_fx: Vec<ReelEffect>,

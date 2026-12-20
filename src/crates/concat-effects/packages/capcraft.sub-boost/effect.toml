@@ -1,7 +1,7 @@
-# CapCraft's own audio effect. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's own audio effect. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.sub-boost"
+id = "homecraft.sub-boost"
 name = "Sub Boost"
 kind = "audio"
 category = "Tone"

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft Forge contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft Forge contributors
 
 //! Following the face for Forge's reel effects: each media file a clip
 //! with reel effects shows is looked at ten times a second over the

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft contributors
 
 //! How a finished video was put together, read back from its pictures: where
 //! it cuts and how it goes from shot to shot, how the picture moves within a

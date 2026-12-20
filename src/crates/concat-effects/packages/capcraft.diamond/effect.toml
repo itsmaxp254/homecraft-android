@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's diamond. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's diamond. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.diamond"
+id = "homecraft.diamond"
 name = "Diamond"
 version = 1
 kind = "transition"

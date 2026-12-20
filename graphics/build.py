@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 CapCraft contributors
+# SPDX-FileCopyrightText: 2026 HomeCraft contributors
 """Packs the graphics library the app searches: graphics/build.py [cache folder]
 
 Reads pinned releases of open icon sets (as Iconify packages them) from the npm registry, our own
 shapes from own.py beside this, and the words to find them by, and writes
 
-  src/crates/capcraft-android/android/app/src/main/assets/graphics/index.bin   names, words, where each is
-  src/crates/capcraft-android/android/app/src/main/assets/graphics/shapes.bin  their SVG bodies, in deflated blocks
+  src/crates/homecraft-android/android/app/src/main/assets/graphics/index.bin   names, words, where each is
+  src/crates/homecraft-android/android/app/src/main/assets/graphics/shapes.bin  their SVG bodies, in deflated blocks
   graphics/SOURCES.md                                                          what is in it, and under what licence
 
 Both files are deflated (raw, level 9). The index is lines: "#" id, title, licence, author, link, whether a credit
@@ -17,7 +17,7 @@ graphic: name, words, width, height, block, offset in it, length.
 import io, json, os, re, sys, tarfile, urllib.request, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "../src/crates/capcraft-android/android/app/src/main/assets/graphics")
+OUT = os.path.join(HERE, "../src/crates/homecraft-android/android/app/src/main/assets/graphics")
 CACHE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "cache")
 BLOCK = 192 * 1024
 
@@ -145,13 +145,13 @@ def main():
 
     sys.path.insert(0, HERE)
     import own
-    lines.append("\t".join(["#", "own", "Video", "AGPL-3.0-or-later", "CapCraft contributors", "", "0", "0"]))
+    lines.append("\t".join(["#", "own", "Video", "AGPL-3.0-or-later", "HomeCraft contributors", "", "0", "0"]))
     n = 0
     for name, words, w, h, body in own.shapes():
         b, at, size = put(body)
         lines.append("\t".join([name, words, f"{w:g}", f"{h:g}", str(b), str(at), str(size)]))
         n += 1
-    totals.append(("own", "Video", n, "AGPL-3.0-or-later", "CapCraft contributors", ""))
+    totals.append(("own", "Video", n, "AGPL-3.0-or-later", "HomeCraft contributors", ""))
     close()
     for set_id, version, title, mono, keep in SETS:
         files = package("@iconify-json/" + set_id, version)

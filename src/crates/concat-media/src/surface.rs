@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft Forge contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft Forge contributors
 
 //! A phone's decoder read with no copy through the CPU: the platform's own
 //! MediaCodec, rendering into an `AImageReader`'s hardware buffers, each

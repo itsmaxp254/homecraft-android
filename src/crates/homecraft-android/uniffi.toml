@@ -1,0 +1,5 @@
+# UniFFI bindings of the `homecraft_android` library.
+
+[bindings.kotlin]
+package_name = "io.github.artcraftandroid.homecraft.core"
+cdylib_name = "homecraft_android"

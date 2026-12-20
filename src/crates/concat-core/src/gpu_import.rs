@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft Forge contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft Forge contributors
 
 //! Zero-copy frames: a picture a platform's video decoder wrote into GPU
 //! memory, turned into the compositor's own picture on the GPU, never copied

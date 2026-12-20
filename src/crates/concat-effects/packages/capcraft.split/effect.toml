@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's split. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's split. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.split"
+id = "homecraft.split"
 name = "Split"
 version = 1
 kind = "transition"

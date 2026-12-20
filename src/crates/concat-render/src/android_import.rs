@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft Forge contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft Forge contributors
 
 //! Zero-copy frames on a phone: a picture the phone's video decoder wrote into
 //! an `AHardwareBuffer` imported into the compositor's own Vulkan device,

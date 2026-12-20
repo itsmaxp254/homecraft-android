@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's squeeze. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's squeeze. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.squeeze"
+id = "homecraft.squeeze"
 name = "Squeeze"
 version = 1
 kind = "transition"

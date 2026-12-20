@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// SPDX-FileCopyrightText: 2026 CapCraft contributors
+// SPDX-FileCopyrightText: 2026 HomeCraft contributors
 
 //! The outline of a thing whose box is known, or that a point is on: the
 //! brush model's answer, asked of a close-up so a small thing has an edge,

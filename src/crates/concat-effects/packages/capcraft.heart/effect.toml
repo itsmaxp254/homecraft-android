@@ -1,9 +1,9 @@
 format = 2
 
-# CapCraft's heart. Written for CapCraft for Android (AGPL-3.0-or-later).
+# HomeCraft's heart. Written for HomeCraft for Android (AGPL-3.0-or-later).
 
 [effect]
-id = "capcraft.heart"
+id = "homecraft.heart"
 name = "Heart"
 version = 1
 kind = "transition"

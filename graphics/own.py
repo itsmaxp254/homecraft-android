@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# SPDX-FileCopyrightText: 2026 CapCraft contributors
+# SPDX-FileCopyrightText: 2026 HomeCraft contributors
 """Our own shapes for video: bursts, badges, ribbons, bubbles, arrows, frames, marks and the like."""
 from math import cos, pi, sin
 

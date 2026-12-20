@@ -575,7 +575,7 @@ const BUNDLED: [&[u8]; 5] = [
 ];
 
 /// Faces the bundled list carries that other crates draw with by name:
-/// Forge's reel effects (`capcraft-reelfx`). Statics, so the bytes are in
+/// Forge's reel effects (`homecraft-reelfx`). Statics, so the bytes are in
 /// the library once whichever list names them.
 /// `Inter-Regular.ttf`.
 pub static INTER_REGULAR: &[u8] = include_bytes!("../fonts/Inter-Regular.ttf");

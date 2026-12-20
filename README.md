@@ -1,13 +1,13 @@
-> **CapCraft Forge is an unofficial, modified build of [CapCraft for Android](https://github.com/artcraft-android/capcraft-android)**
+> **HomeCraft Forge is an unofficial, modified build of [HomeCraft for Android](https://github.com/artcraft-android/homecraft-android)**
 > by the ArtCraft Team, built on [Concat](https://github.com/jub0t/Concat) by Jareer Abdullah and the Concat contributors.
 > All credit for the original work goes to them. They do not maintain or endorse this build; please report its problems here.
 > See [CREDITS.md](CREDITS.md) and [CHANGELOG.md](CHANGELOG.md). Not affiliated with ByteDance or CapCut.
 
 <p align="center">
-  <img src="docs/images/forge-512.png" alt="CapCraft Forge's app icon: a white CF and an ember spark on a plum-to-orange tile" width="128">
+  <img src="docs/images/forge-512.png" alt="HomeCraft Forge's app icon: a white CF and an ember spark on a plum-to-orange tile" width="128">
 </p>
 
-<h1 align="center">CapCraft Forge</h1>
+<h1 align="center">HomeCraft Forge</h1>
 
 <p align="center">
   <b>An open-source video editor for Android.</b><br>
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/android-forge/capcraft-forge/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="60"></a>
+  <a href="https://github.com/android-forge/homecraft-forge/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" alt="Get it on GitHub" height="60"></a>
 </p>
 
 <p align="center">
@@ -25,13 +25,13 @@
   <img alt="Target: Android 16 (API 36)" src="https://img.shields.io/badge/target-Android%2016%20%28API%2036%29-blue?style=flat">
   <img alt="License: AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue?style=flat">
   <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-lightblue?style=flat">
-  <a href="https://github.com/android-forge/capcraft-forge/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/android-forge/capcraft-forge?style=flat&label=release"></a>
+  <a href="https://github.com/android-forge/homecraft-forge/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/android-forge/homecraft-forge?style=flat&label=release"></a>
 </p>
 
 <p align="center">
   <a href="#get-the-app">Get the app</a> ·
   <a href="#made-for-reels">Made for reels</a> ·
-  <a href="#what-capcraft-forge-adds">What Forge adds</a> ·
+  <a href="#what-homecraft-forge-adds">What Forge adds</a> ·
   <a href="#your-privacy">Privacy</a> ·
   <a href="#still-to-do">Still to do</a> ·
   <a href="#building-instructions">Building</a> ·
@@ -44,8 +44,8 @@ A free video editor for reels, shorts and stories that runs entirely on your pho
 captions, cutouts, colour, templates and HD export. A full-featured, open-source alternative to the editors that want
 a subscription.
 
-Forge is a community build of **ArtCraft's CapCraft** (the ArtCraft Team's CapCraft for Android, 0.0.4-beta): everything
-in ArtCraft CapCraft is here, with [the bug fixes and features below](#what-capcraft-forge-adds) on top. It is not made
+Forge is a community build of **ArtCraft's HomeCraft** (the ArtCraft Team's HomeCraft for Android, 0.0.4-beta): everything
+in ArtCraft HomeCraft is here, with [the bug fixes and features below](#what-homecraft-forge-adds) on top. It is not made
 or endorsed by the ArtCraft Team.
 
 - **Free, with no ads and no watermark.** No account, no sign-in, no trial.
@@ -70,18 +70,18 @@ or endorsed by the ArtCraft Team.
 
 ## Get the app
 
-1. On your phone, open the [latest release](https://github.com/android-forge/capcraft-forge/releases/latest)
-   and download `capcraft-forge-<version>.apk`.
+1. On your phone, open the [latest release](https://github.com/android-forge/homecraft-forge/releases/latest)
+   and download `homecraft-forge-<version>.apk`.
 2. Open it, and allow your browser or file manager to install apps when Android asks.
 3. That's all: there is no account to make.
 
 To get updates without checking by hand, add it to [Obtainium](https://obtainium.imranr.dev/):
-[add CapCraft Forge to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/android-forge/capcraft-forge)
-on your phone, or paste `https://github.com/android-forge/capcraft-forge` into Obtainium's **Add app**.
+[add HomeCraft Forge to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/android-forge/homecraft-forge)
+on your phone, or paste `https://github.com/android-forge/homecraft-forge` into Obtainium's **Add app**.
 
 It needs **Android 10 or newer** on a **64-bit ARM** phone (nearly every phone made since 2017). The app is about 45 MB;
 the models for cutouts, depth and speech are downloaded the first time each is used, so you only fetch what you use.
-CapCraft Forge installs beside the original CapCraft, as an app of its own. To update it, download the next release's
+HomeCraft Forge installs beside the original HomeCraft, as an app of its own. To update it, download the next release's
 APK and install it over the one you have; your projects stay.
 
 <details>
@@ -93,7 +93,7 @@ APK and install it over the one you have; your projects stay.
   15:68:75:C4:FC:B1:30:18:8A:C2:97:32:62:61:D6:BE:64:E4:65:B4:8A:3A:50:3E:18:79:C6:48:C5:65:77:56
   ```
 
-  `apksigner verify --print-certs capcraft-forge-<version>.apk` prints it, as do apps such as AppVerifier on the phone.
+  `apksigner verify --print-certs homecraft-forge-<version>.apk` prints it, as do apps such as AppVerifier on the phone.
   An APK signed with any other key is not from this project.
 </details>
 
@@ -138,9 +138,9 @@ APK and install it over the one you have; your projects stay.
 
 <br>
 
-## What CapCraft Forge adds
+## What HomeCraft Forge adds
 
-Everything in [CapCraft for Android](https://github.com/artcraft-android/capcraft-android) is here. On top of it, this build
+Everything in [HomeCraft for Android](https://github.com/artcraft-android/homecraft-android) is here. On top of it, this build
 adds the following; [CHANGELOG.md](CHANGELOG.md) dates each change.
 
 <sub>✅ tested on a phone · 🧪 built, phone test to come</sub>
@@ -228,7 +228,7 @@ adds the following; [CHANGELOG.md](CHANGELOG.md) dates each change.
 
 ## Your privacy
 
-CapCraft Forge has no account, no analytics, no ads and no tracking. Your photos, videos and projects stay on your
+HomeCraft Forge has no account, no analytics, no ads and no tracking. Your photos, videos and projects stay on your
 phone, and every effect, cutout, caption and voice is made there.
 
 It goes online only when you ask it to: to download a model (from GitHub or Hugging Face) or a font (from Google
@@ -251,7 +251,7 @@ to open a site you choose. With those downloaded, editing and export work with t
 | Reel to template: speed ramps, freeze frames and how titles come in | Its separate layers and exact fonts cannot be had back from one video |
 | Voices made from a sample on the phone (Chatterbox) | Desktop only today |
 | YouTube and Klipy among the stock videos | Their API terms forbid downloading what they host, or keeping copies of it |
-| Generative AI, cloud storage, accounts | Not planned: CapCraft is a local app |
+| Generative AI, cloud storage, accounts | Not planned: HomeCraft is a local app |
 
 <br>
 
@@ -266,7 +266,7 @@ to open a site you choose. With those downloaded, editing and export work with t
   scripts/sherpa-mobile.sh aarch64-linux-android
   eval "$(scripts/mobile-env.sh aarch64-linux-android)"
   ```
-* then enter `src/crates/capcraft-android/android` and run `./gradlew assembleRelease`.
+* then enter `src/crates/homecraft-android/android` and run `./gradlew assembleRelease`.
 
 Build time dependencies:
 
@@ -290,17 +290,17 @@ Build time dependencies:
 
 ## Reporting problems and helping
 
-- **Something wrong?** [Open an issue](https://github.com/android-forge/capcraft-forge/issues) with your phone's
-  model, its Android version, the app's version (Me › About CapCraft Forge) and the steps that show it. A screen recording helps.
+- **Something wrong?** [Open an issue](https://github.com/android-forge/homecraft-forge/issues) with your phone's
+  model, its Android version, the app's version (Me › About HomeCraft Forge) and the steps that show it. A screen recording helps.
 - **An idea?** Open an issue too; [Still to do](#still-to-do) lists what is planned already.
 - **Code?** Pull requests are welcome. Keep each to one change, say how you tested it on a phone, and keep your commits
   your own: they are credited in [CREDITS.md](CREDITS.md).
 - **Liked it?** A star on GitHub helps other people find it.
 
-Problems in this build are this project's to fix: please report them here, not to the original CapCraft.
+Problems in this build are this project's to fix: please report them here, not to the original HomeCraft.
 
 <br>
 
 ## License
 
-[AGPL-3.0-or-later](LICENSE). CapCraft Forge is not affiliated with, endorsed by or connected to ByteDance or CapCut.
+[AGPL-3.0-or-later](LICENSE). HomeCraft Forge is not affiliated with, endorsed by or connected to ByteDance or CapCut.

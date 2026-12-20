@@ -1,6 +1,6 @@
 # Changes from the original
 
-CapCraft Forge is modified from CapCraft for Android at `31b4109` (4 November 2026, after v0.0.4-beta). Each change is
+HomeCraft Forge is modified from HomeCraft for Android at `31b4109` (4 November 2026, after v0.0.4-beta). Each change is
 dated, as the licence asks; `#` numbers are the original project's.
 
 ## 0.0.10 (11 December 2026)
@@ -150,7 +150,7 @@ Ideas from [FilmCraft](https://github.com/storytold/filmcraft) (Apache-2.0), wri
 
 ### 23 November 2026
 - An icon of its own: a white CF, the C's top running on into the F, and a spark struck off it, on a plum-to-ember
-  tile; one colour for themed icons. Its source is `docs/images/forge-icon.svg`. CapCraft's camera is gone.
+  tile; one colour for themed icons. Its source is `docs/images/forge-icon.svg`. HomeCraft's camera is gone.
 - Playback first: the copies written after an import (the scrub copy every video gets, the proxy a large one does)
   stop while the player plays and give their decoder back until it stops. A 4K clip played at one or two frames a
   second while its copy was written, and at sixty alone.
@@ -165,7 +165,7 @@ Ideas from [FilmCraft](https://github.com/storytold/filmcraft) (Apache-2.0), wri
 
 ## 0.0.5 (23 November 2026)
 
-The first release of CapCraft Forge.
+The first release of HomeCraft Forge.
 
 ### 22 November 2026
 - Opacity can be changed on keyframes, masks follow keyframes, and mask changes are no longer undone by the next (#46, #47; pull request #48).
@@ -179,7 +179,7 @@ The first release of CapCraft Forge.
 - A duplicate keeps every change, and stickers can be duplicated (#41; #70).
 - The preview follows a picture being moved (#41; #71).
 - 4K and ten-bit video plays from a proxy (egagofur's pull request #29, with its FFmpeg patch), and from its scrub copy until the proxy is written.
-- Named CapCraft Forge, with an application id of its own. Exports go to folders of that name.
+- Named HomeCraft Forge, with an application id of its own. Exports go to folders of that name.
 - Credits, licence texts and the source link of this build.
 - My sounds in Sound FX: folders of sounds on the phone, by category.
 - Filler words found and cut (#53); caption keywords in color (#54) and caption emojis (#55); captions with their English under them.
@@ -226,7 +226,7 @@ The first release of CapCraft Forge.
 - Reel to template reads more (tested on the phone): the words it shows (PaddleOCR, downloaded when wanted) as titles in their colour, size and
   outline; its voice and music on rows of their own; whether its pictures sit between bars or over a blur of themselves; and
   the media put in it take the colours of its own.
-- Light people gives a face in shadow a soft light of its own (`capcraft.face-light`), so dark clothes stay dark.
+- Light people gives a face in shadow a soft light of its own (`homecraft.face-light`), so dark clothes stay dark.
 - Titles and graphics can go behind the person; graphics take effects; modern animations with a reel's easing; reel title
   styles in twelve new faces (SIL Open Font License).
 - The README shows what is this build's own.
