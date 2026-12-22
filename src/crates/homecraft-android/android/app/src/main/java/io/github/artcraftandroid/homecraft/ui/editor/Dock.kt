@@ -379,10 +379,6 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
         "speed" -> listOf(
             Tool("normal", "Normal", LucideIcons.TrendingUp) { vm.panel = Panel.Speed(curve = false) },
             Tool("curve", "Curve", LucideIcons.ChartSpline) { vm.panel = Panel.Speed(curve = true) },
-            // the whole video's ramps and cuts in one undo step
-            Tool("ramp-snap", "Snap zoom", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) },
-            Tool("ramp-slowmo", "Slow-mo drop", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "slowmo" }) },
-            Tool("ramp-whip", "Whip through", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "whip" }) },
         )
         // the model takes the background off, or a colour is keyed out; a new background then shows behind
         "removebg" -> listOf(
@@ -438,6 +434,10 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             add(Tool("opacity", "Opacity", LucideIcons.Droplet) { vm.panel = Panel.Opacity })
             // how an overlay mixes with what is under it
             if (!main) add(Tool("blend", "Blend", LucideIcons.Layers2, aliases = listOf("Splice")) { vm.panel = Panel.Blend })
+            // speed-ramp templates: the whole video retimed and cut, in one undo step
+            add(Tool("ramp-snap", "Snap zoom", LucideIcons.Gauge, aliases = listOf("Speed ramp")) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) })
+            add(Tool("ramp-slowmo", "Slow-mo drop", LucideIcons.Gauge, aliases = listOf("Speed ramp")) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "slowmo" }) })
+            add(Tool("ramp-whip", "Whip through", LucideIcons.Gauge, aliases = listOf("Speed ramp")) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "whip" }) })
         }
         // the models and the heavy processing
         "smart" -> if (!picture) emptyList() else buildList {
