@@ -434,10 +434,6 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             add(Tool("opacity", "Opacity", LucideIcons.Droplet) { vm.panel = Panel.Opacity })
             // how an overlay mixes with what is under it
             if (!main) add(Tool("blend", "Blend", LucideIcons.Layers2, aliases = listOf("Splice")) { vm.panel = Panel.Blend })
-            // speed-ramp templates: the whole video retimed and cut, in one undo step
-            add(Tool("ramp-snap", "Snap zoom", LucideIcons.Gauge, aliases = listOf("Speed ramp")) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) })
-            add(Tool("ramp-slowmo", "Slow-mo drop", LucideIcons.Gauge, aliases = listOf("Speed ramp")) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "slowmo" }) })
-            add(Tool("ramp-whip", "Whip through", LucideIcons.Gauge, aliases = listOf("Speed ramp")) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "whip" }) })
         }
         // the models and the heavy processing
         "smart" -> if (!picture) emptyList() else buildList {
@@ -638,6 +634,10 @@ private fun ownTools(vm: EditorViewModel, clip: ClipView, row: RowKind): List<To
             add(split)
             if (video) {
                 add(Tool("speed", "Speed", LucideIcons.Gauge) { vm.clipLevel = "speed" })
+                // the whole video's ramps and cuts in one undo step, on the first row
+                add(Tool("ramp-snap", "Snap ramp", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) })
+                add(Tool("ramp-slowmo", "Slow-mo", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "slowmo" }) })
+                add(Tool("ramp-whip", "Whip", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "whip" }) })
                 // in its place whether or not the clip has sound of its own, so the bar never shifts
                 val ownSound = (clip.audible || clip.muted) && !vm.extracted(clip)
                 add(Tool("volume", "Volume", LucideIcons.Volume2, enabled = ownSound) { vm.panel = Panel.Volume })
