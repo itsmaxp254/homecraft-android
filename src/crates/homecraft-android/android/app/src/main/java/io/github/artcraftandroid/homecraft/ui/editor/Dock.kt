@@ -379,6 +379,10 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
         "speed" -> listOf(
             Tool("normal", "Normal", LucideIcons.TrendingUp) { vm.panel = Panel.Speed(curve = false) },
             Tool("curve", "Curve", LucideIcons.ChartSpline) { vm.panel = Panel.Speed(curve = true) },
+            // the whole video's ramps and cuts in one undo step
+            Tool("ramp-snap", "Snap zoom", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) },
+            Tool("ramp-slowmo", "Slow-mo drop", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "slowmo" }) },
+            Tool("ramp-whip", "Whip through", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "whip" }) },
         )
         // the model takes the background off, or a colour is keyed out; a new background then shows behind
         "removebg" -> listOf(
