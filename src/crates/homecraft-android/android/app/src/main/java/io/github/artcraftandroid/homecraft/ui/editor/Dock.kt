@@ -638,6 +638,10 @@ private fun ownTools(vm: EditorViewModel, clip: ClipView, row: RowKind): List<To
                 add(Tool("ramp-snap", "Snap ramp", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) })
                 add(Tool("ramp-slowmo", "Slow-mo", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "slowmo" }) })
                 add(Tool("ramp-whip", "Whip", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "whip" }) })
+                // templates: the clips trimmed and cut into a rhythm, effects and transitions, no grading
+                add(Tool("tpl-beat", "Beat cut", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "beat8" }) })
+                add(Tool("tpl-montage", "Montage", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "montage5" }) })
+                add(Tool("tpl-cinema", "Cinematic", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "cinematic3" }) })
                 // in its place whether or not the clip has sound of its own, so the bar never shifts
                 val ownSound = (clip.audible || clip.muted) && !vm.extracted(clip)
                 add(Tool("volume", "Volume", LucideIcons.Volume2, enabled = ownSound) { vm.panel = Panel.Volume })
