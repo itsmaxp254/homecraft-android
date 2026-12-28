@@ -893,12 +893,23 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
         command(JSONObject().put("op", "updateClip").put("clipId", clipId).put("patch", patch), gesture)
     }
 
+    /** Puts one look on the clip under the playhead (or the selected one), keeping what it wears. */
+    fun applyLook(id: String, gesture: String = "look") {
+        val clip = selectedClip ?: timeline?.rows?.firstOrNull()?.clips?.firstOrNull { c ->
+            playhead >= c.startUs && playhead < c.startUs + c.durationUs
+        } ?: return
+        val chain = clipJson(clip.id)?.optJSONArray("videoEffects") ?: JSONArray()
+        val next = JSONArray()
+        for (i in 0 until chain.length()) next.put(chain.getJSONObject(i))
+        next.put(JSONObject().put("id", id).put("params", JSONObject()))
+        patch(clip.id, JSONObject().put("videoEffects", next), gesture)
+    }
+
     /**
      * Every look, effect and adjustment off every clip of the timeline, as one undo step - the
      * clip tools' Reset: the whole video back to its own colours.
      */
-    fun resetAllEffects() {
-        val clips = timeline?.rows?.flatMap { it.clips }.orEmpty()
+    fun resetAllEffects() {        val clips = timeline?.rows?.flatMap { it.clips }.orEmpty()
         for (c in clips) {
             val chain = clipJson(c.id)?.optJSONArray("videoEffects") ?: continue
             if (chain.length() == 0) continue

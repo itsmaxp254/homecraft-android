@@ -1,0 +1,26 @@
+format = 2
+
+# HomeCraft's automatic daylight look, tuned on footage shot in shade under trees.
+
+[effect]
+id = "homecraft.auto-outdoor"
+name = "Auto · daylight"
+version = 1
+kind = "filter"
+category = "Auto"
+order = 0
+intensity = "amount"
+description = "Daylight and shade balanced: neutral white, a soft film curve, greens alive without the image going loud, skin held."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 100
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"
