@@ -74,7 +74,6 @@ private val TOOLS = listOf(
     QualityTool("auto", "Auto adjust", LucideIcons.Palette),
     QualityTool("stabilize", "Stabilize", LucideIcons.Vibrate),
     QualityTool("flow", "Optical flow", LucideIcons.Layers),
-    QualityTool("superres", "Super resolution", LucideIcons.ZoomIn),
     QualityTool("flicker", "Remove flickers", LucideIcons.Sun),
 )
 
