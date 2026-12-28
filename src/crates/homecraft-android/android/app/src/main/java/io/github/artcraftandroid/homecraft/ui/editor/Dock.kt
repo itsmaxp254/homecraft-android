@@ -379,6 +379,7 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
         "tpl" -> listOf(
             // the automatic daylight look, tuned on real footage
             Tool("auto-outdoor", "Auto daylight", LucideIcons.SunMedium) { vm.autoDaylight() },
+            Tool("auto-cinema", "Auto cinema", LucideIcons.Clapperboard) { vm.autoCinema() },
             divider("d-auto"),
             // speed ramps: the whole video retimed and cut, one undo step
             Tool("ramp-snap", "Snap ramp", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) },

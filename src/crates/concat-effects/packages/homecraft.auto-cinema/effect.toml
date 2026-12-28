@@ -1,0 +1,36 @@
+format = 2
+
+# HomeCraft's automatic cinematic look: deeper, matte, teal and warm, and never louder than the
+# picture already is.
+
+[effect]
+id = "homecraft.auto-cinema"
+name = "Auto · cinematic"
+version = 1
+kind = "filter"
+category = "Auto"
+order = 1
+intensity = "amount"
+description = "A filmic grade: lifted blacks, rolled highlights, teal shadows and warm skin, at the strength the picture allows."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 100
+step = 1
+unit = "%"
+
+[[param]]
+key = "temperature"
+label = "White balance"
+min = 2000
+max = 11000
+default = 6600
+step = 50
+unit = "K"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

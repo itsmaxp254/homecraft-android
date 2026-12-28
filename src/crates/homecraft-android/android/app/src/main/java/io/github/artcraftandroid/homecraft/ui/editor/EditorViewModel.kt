@@ -960,6 +960,70 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
         }
     }
 
+    /**
+     * The cinematic counterpart of [autoDaylight]: the same measurement, but the filmic look keeps
+     * more of its strength on a colourful picture, and leans warmer, as film does.
+     */
+    fun autoCinema() {
+        val s = session ?: return
+        val clip = selectedClip ?: timeline?.rows?.firstOrNull()?.clips?.firstOrNull { c ->
+            playhead >= c.startUs && playhead < c.startUs + c.durationUs
+        } ?: run { message = "Put the playhead on a clip first"; return }
+        val at = clip.startUs + clip.durationUs / 2
+        viewModelScope.launch {
+            val pic = withContext(Threads.preview) {
+                runCatching { s.frame(at, 96u, 54u, Motion.STILL) }.getOrNull()
+            }
+            var sat = 0.0
+            var luma = 0.0
+            var red = 0.0
+            var blue = 0.0
+            var n = 0
+            pic?.rgba?.let { bytes ->
+                var i = 0
+                while (i + 3 < bytes.size) {
+                    val r = bytes[i].toInt() and 0xFF
+                    val g = bytes[i + 1].toInt() and 0xFF
+                    val b = bytes[i + 2].toInt() and 0xFF
+                    luma += (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0
+                    val mx = maxOf(r, g, b)
+                    val mn = minOf(r, g, b)
+                    sat += if (mx == 0) 0.0 else (mx - mn).toDouble() / mx
+                    red += r
+                    blue += b
+                    n++
+                    i += 4
+                }
+            }
+            val satAvg = if (n > 0) sat / n else 0.3
+            val lumaAvg = if (n > 0) luma / n else 0.5
+            val ratio = if (red > 0) blue / red else 1.0
+            val amount = when {
+                satAvg > 0.45 -> 68.0
+                satAvg > 0.30 -> 85.0
+                lumaAvg > 0.72 -> 85.0
+                else -> 100.0
+            }
+            val temperature = when {
+                ratio > 1.18 -> 6200.0
+                ratio < 0.85 -> 7000.0
+                else -> 6600.0
+            }
+            patch(
+                clip.id,
+                JSONObject().put(
+                    "videoEffects",
+                    JSONArray().put(
+                        JSONObject().put("id", "homecraft.auto-cinema")
+                            .put("params", JSONObject().put("amount", amount).put("temperature", temperature)),
+                    ),
+                ),
+                "auto-cinema",
+            )
+            message = "Cinematic: ${amount.toInt()}% · ${temperature.toInt()} K"
+        }
+    }
+
     /** Puts one look on the clip under the playhead (or the selected one), keeping what it wears. */
     fun applyLook(id: String, gesture: String = "look") {
         val clip = selectedClip ?: timeline?.rows?.firstOrNull()?.clips?.firstOrNull { c ->
