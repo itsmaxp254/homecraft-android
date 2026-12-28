@@ -708,6 +708,7 @@ fun HomeScreen(
         }
         if (about) AboutScreen(onBack = { about = false })
         if (licences) LicencesScreen(onBack = { licences = false })
+        UpdateBanner()
         Toast(message) { message = null }
     }
 }
