@@ -376,6 +376,17 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             Tool("videoeffects", "Video effects", LucideIcons.Star) { vm.panel = Panel.Packages("effect", Panel.Target.Clip) },
             Tool("bodyeffects", "Body effects", LucideIcons.UserRound) { vm.panel = Panel.BodyEffects },
         )
+        "tpl" -> listOf(
+            // speed ramps: the whole video retimed and cut, one undo step
+            Tool("ramp-snap", "Snap ramp", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) },
+            Tool("ramp-slowmo", "Slow-mo", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "slowmo" }) },
+            Tool("ramp-whip", "Whip", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "whip" }) },
+            divider("d-tpl"),
+            // templates: the clips trimmed and cut into a rhythm, effects and transitions, no grading
+            Tool("tpl-beat", "Beat cut", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "beat8" }) },
+            Tool("tpl-montage", "Montage", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "montage5" }) },
+            Tool("tpl-cinema", "Cinematic", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "cinematic3" }) },
+        )
         "speed" -> listOf(
             Tool("normal", "Normal", LucideIcons.TrendingUp) { vm.panel = Panel.Speed(curve = false) },
             Tool("curve", "Curve", LucideIcons.ChartSpline) { vm.panel = Panel.Speed(curve = true) },
@@ -634,14 +645,8 @@ private fun ownTools(vm: EditorViewModel, clip: ClipView, row: RowKind): List<To
             add(split)
             if (video) {
                 add(Tool("speed", "Speed", LucideIcons.Gauge) { vm.clipLevel = "speed" })
-                // the whole video's ramps and cuts in one undo step, on the first row
-                add(Tool("ramp-snap", "Snap ramp", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) })
-                add(Tool("ramp-slowmo", "Slow-mo", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "slowmo" }) })
-                add(Tool("ramp-whip", "Whip", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "whip" }) })
-                // templates: the clips trimmed and cut into a rhythm, effects and transitions, no grading
-                add(Tool("tpl-beat", "Beat cut", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "beat8" }) })
-                add(Tool("tpl-montage", "Montage", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "montage5" }) })
-                add(Tool("tpl-cinema", "Cinematic", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "cinematic3" }) })
+                // ramps and templates behind one button, so the first row stays short
+                add(drawer("tpl", "Templates", LucideIcons.WandSparkles))
                 // in its place whether or not the clip has sound of its own, so the bar never shifts
                 val ownSound = (clip.audible || clip.muted) && !vm.extracted(clip)
                 add(Tool("volume", "Volume", LucideIcons.Volume2, enabled = ownSound) { vm.panel = Panel.Volume })
