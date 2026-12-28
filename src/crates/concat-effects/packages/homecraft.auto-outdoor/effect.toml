@@ -21,6 +21,16 @@ default = 100
 step = 1
 unit = "%"
 
+# Set by the editor from the picture itself before the look is applied.
+[[param]]
+key = "temperature"
+label = "White balance"
+min = 2000
+max = 11000
+default = 6600
+step = 50
+unit = "K"
+
 [wgsl]
 entry = "effect.wgsl"
 space = "display"

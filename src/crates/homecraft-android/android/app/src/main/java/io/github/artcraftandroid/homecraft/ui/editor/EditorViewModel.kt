@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.github.artcraftandroid.homecraft.core.Motion
 import androidx.lifecycle.viewModelScope
 import io.github.artcraftandroid.homecraft.core.ClipView
 import io.github.artcraftandroid.homecraft.core.MobileSession
@@ -891,6 +892,72 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
     /** Changes clip properties: [patch] holds the engine's field names (volume, opacity, flipH...). */
     fun patch(clipId: String, patch: JSONObject, gesture: String? = null) {
         command(JSONObject().put("op", "updateClip").put("clipId", clipId).put("patch", patch), gesture)
+    }
+
+    /**
+     * Measures the picture under the playhead - how saturated it already is, how bright, how blue
+     * against red - and puts the automatic daylight look on the clip at the strength and white
+     * balance that picture wants. A loud photo gets a gentle grade; a flat one gets the full look.
+     */
+    fun autoDaylight() {
+        val s = session ?: return
+        val clip = selectedClip ?: timeline?.rows?.firstOrNull()?.clips?.firstOrNull { c ->
+            playhead >= c.startUs && playhead < c.startUs + c.durationUs
+        } ?: run { message = "Put the playhead on a clip first"; return }
+        val at = clip.startUs + clip.durationUs / 2
+        viewModelScope.launch {
+            val pic = withContext(Threads.preview) {
+                runCatching { s.frame(at, 96u, 54u, Motion.STILL) }.getOrNull()
+            }
+            var sat = 0.0
+            var luma = 0.0
+            var red = 0.0
+            var blue = 0.0
+            var n = 0
+            pic?.rgba?.let { bytes ->
+                var i = 0
+                while (i + 3 < bytes.size) {
+                    val r = bytes[i].toInt() and 0xFF
+                    val g = bytes[i + 1].toInt() and 0xFF
+                    val b = bytes[i + 2].toInt() and 0xFF
+                    luma += (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0
+                    val mx = maxOf(r, g, b)
+                    val mn = minOf(r, g, b)
+                    sat += if (mx == 0) 0.0 else (mx - mn).toDouble() / mx
+                    red += r
+                    blue += b
+                    n++
+                    i += 4
+                }
+            }
+            val satAvg = if (n > 0) sat / n else 0.3
+            val lumaAvg = if (n > 0) luma / n else 0.5
+            val ratio = if (red > 0) blue / red else 1.0
+            val amount = when {
+                satAvg > 0.45 -> 50.0
+                satAvg > 0.30 -> 72.0
+                lumaAvg > 0.72 -> 80.0
+                lumaAvg < 0.25 -> 90.0
+                else -> 100.0
+            }
+            val temperature = when {
+                ratio > 1.18 -> 5600.0
+                ratio < 0.85 -> 7400.0
+                else -> 6600.0
+            }
+            patch(
+                clip.id,
+                JSONObject().put(
+                    "videoEffects",
+                    JSONArray().put(
+                        JSONObject().put("id", "homecraft.auto-outdoor")
+                            .put("params", JSONObject().put("amount", amount).put("temperature", temperature)),
+                    ),
+                ),
+                "auto",
+            )
+            message = "Auto: ${amount.toInt()}% · ${temperature.toInt()} K"
+        }
     }
 
     /** Puts one look on the clip under the playhead (or the selected one), keeping what it wears. */
