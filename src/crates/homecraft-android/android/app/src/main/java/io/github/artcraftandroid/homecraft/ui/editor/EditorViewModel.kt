@@ -88,6 +88,8 @@ sealed interface Panel {
     data object Enhance : Panel
     /** The shop's name, colours and logo, and the templates it posts with. */
     data object Brand : Panel
+    /** Skin by hand: evenness, radiance, band and hue on the selected clip. */
+    data object Skin : Panel
     data object Quality : Panel
     data object Captions : Panel
     data class Speech(val clipId: String?) : Panel
