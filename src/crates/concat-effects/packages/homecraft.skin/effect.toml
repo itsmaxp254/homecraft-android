@@ -35,7 +35,7 @@ key = "radiance"
 label = "Radiance"
 min = -100
 max = 100
-default = 20
+default = 0
 step = 1
 unit = "%"
 
