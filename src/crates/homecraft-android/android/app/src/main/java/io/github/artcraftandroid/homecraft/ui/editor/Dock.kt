@@ -378,7 +378,11 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
         )
         "tpl" -> listOf(
             // the automatic daylight look, tuned on real footage
-            Tool("auto-outdoor", "Auto daylight", LucideIcons.SunMedium) { vm.autoDaylight() },
+            // the reference grades, with greens, blues and warmth adjustable on each
+            Tool("grade-modern", "Modern Cinematic", LucideIcons.Clapperboard) { vm.applyLook("homecraft.grade-modern-cinematic") },
+            Tool("grade-warm", "Warm Film", LucideIcons.Sparkles) { vm.applyLook("homecraft.grade-warm-film") },
+            Tool("grade-cool", "Cool Cinematic", LucideIcons.Layers) { vm.applyLook("homecraft.grade-cool-cinematic") },
+            Tool("grade-natural", "Premium Natural", LucideIcons.SunMedium) { vm.applyLook("homecraft.grade-premium-natural") },            Tool("auto-outdoor", "Auto daylight", LucideIcons.SunMedium) { vm.autoDaylight() },
             Tool("auto-cinema", "Auto cinema", LucideIcons.Clapperboard) { vm.autoCinema() },
             Tool("auto-portrait", "Auto portrait", LucideIcons.Smile) { vm.applyLook("homecraft.auto-portrait") },
             Tool("auto-night", "Auto night", LucideIcons.Star) { vm.applyLook("homecraft.auto-night") },

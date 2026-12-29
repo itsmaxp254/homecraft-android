@@ -1,0 +1,54 @@
+format = 2
+
+# HomeCraft's reference grade. The bands scale with the greens and blues controls; the whole
+# grade with Amount, and warmth separately, so colour can be moved without moving the look.
+
+[effect]
+id = "homecraft.grade-modern-cinematic"
+name = "Modern Cinematic"
+version = 1
+kind = "filter"
+category = "Grades"
+order = 1
+intensity = "amount"
+description = "Teal shadows, warm skin, deep sky: the reference's first tile."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 100
+step = 1
+unit = "%"
+
+[[param]]
+key = "greens"
+label = "Greens"
+min = -100
+max = 100
+default = 0
+step = 1
+unit = "%"
+
+[[param]]
+key = "blues"
+label = "Blues"
+min = -100
+max = 100
+default = 0
+step = 1
+unit = "%"
+
+[[param]]
+key = "warmth"
+label = "Warmth"
+min = -100
+max = 100
+default = 0
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"
