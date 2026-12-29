@@ -1,9 +1,11 @@
 package io.github.artcraftandroid.homecraft.ui.editor.panels
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Slider
@@ -71,8 +73,12 @@ fun SkinPanel(vm: EditorViewModel) {
 
     val stored = remember(clip.json) { linkOf()?.optJSONObject("params") ?: JSONObject() }
 
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
-        Text("Skin", style = Type.BodyStrong.copy(fontSize = 15.sp))
+    Column(
+        Modifier.fillMaxWidth().background(Palette.Timeline)
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+    ) {
+        Text("Skin", style = Type.BodyStrong.copy(fontSize = 15.sp), color = Palette.Text)
         for (knob in SKIN_KNOBS) {
             var at by remember(clip.json, knob.key) { mutableStateOf(stored.optDouble(knob.key, knob.fallback.toDouble()).toFloat()) }
             Row(Modifier.fillMaxWidth().height(46.dp), verticalAlignment = Alignment.CenterVertically) {

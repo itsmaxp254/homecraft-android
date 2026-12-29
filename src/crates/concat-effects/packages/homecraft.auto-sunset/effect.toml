@@ -1,0 +1,26 @@
+format = 2
+
+# HomeCraft's automatic look. Set by the editor, or applied as it is.
+
+[effect]
+id = "homecraft.auto-sunset"
+name = "Auto · sunset"
+version = 1
+kind = "filter"
+category = "Auto"
+order = 5
+intensity = "amount"
+description = "Golden hour held: warm highs, magenta air, cool floor for contrast."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 100
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

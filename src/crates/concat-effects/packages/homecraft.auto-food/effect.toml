@@ -1,0 +1,26 @@
+format = 2
+
+# HomeCraft's automatic look. Set by the editor, or applied as it is.
+
+[effect]
+id = "homecraft.auto-food"
+name = "Auto · food"
+version = 1
+kind = "filter"
+category = "Auto"
+order = 3
+intensity = "amount"
+description = "Warm and rich where food lives: reds and oranges first, cool plate behind."
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 100
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

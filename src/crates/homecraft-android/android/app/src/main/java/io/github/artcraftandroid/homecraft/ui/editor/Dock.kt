@@ -380,6 +380,11 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             // the automatic daylight look, tuned on real footage
             Tool("auto-outdoor", "Auto daylight", LucideIcons.SunMedium) { vm.autoDaylight() },
             Tool("auto-cinema", "Auto cinema", LucideIcons.Clapperboard) { vm.autoCinema() },
+            Tool("auto-portrait", "Auto portrait", LucideIcons.Smile) { vm.applyLook("homecraft.auto-portrait") },
+            Tool("auto-night", "Auto night", LucideIcons.Moon) { vm.applyLook("homecraft.auto-night") },
+            Tool("auto-food", "Auto food", LucideIcons.Utensils) { vm.applyLook("homecraft.auto-food") },
+            Tool("auto-indoor", "Auto indoor", LucideIcons.Home) { vm.applyLook("homecraft.auto-indoor") },
+            Tool("auto-sunset", "Auto sunset", LucideIcons.Sunset) { vm.applyLook("homecraft.auto-sunset") },
             // colour space: HLG (HDR) into Rec.709 SDR, graded as a camera file rather than as gamma
             Tool("cst-hlg", "CST · HLG→709", LucideIcons.Layers) { vm.applyLook("homecraft.cst-hlg-709") },
             divider("d-auto"),
