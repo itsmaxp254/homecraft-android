@@ -380,6 +380,8 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             // the automatic daylight look, tuned on real footage
             Tool("auto-outdoor", "Auto daylight", LucideIcons.SunMedium) { vm.autoDaylight() },
             Tool("auto-cinema", "Auto cinema", LucideIcons.Clapperboard) { vm.autoCinema() },
+            // colour space: HLG (HDR) into Rec.709 SDR, graded as a camera file rather than as gamma
+            Tool("cst-hlg", "CST · HLG→709", LucideIcons.Layers) { vm.applyLook("homecraft.cst-hlg-709") },
             divider("d-auto"),
             // speed ramps: the whole video retimed and cut, one undo step
             Tool("ramp-snap", "Snap ramp", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) },
