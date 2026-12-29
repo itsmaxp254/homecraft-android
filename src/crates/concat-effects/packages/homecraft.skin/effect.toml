@@ -1,0 +1,62 @@
+format = 2
+
+# HomeCraft's skin tools: a band around one hue, only where the picture is skin.
+
+[effect]
+id = "homecraft.skin"
+name = "Skin"
+version = 1
+kind = "filter"
+category = "Skin"
+order = 0
+intensity = "amount"
+description = "Skin alone: one hue band, radiance up, unevenness down, and nothing else in the frame touched."
+
+[[param]]
+key = "hue"
+label = "Skin hue"
+min = 0
+max = 360
+default = 25
+step = 1
+unit = "°"
+
+[[param]]
+key = "width"
+label = "Band"
+min = 5
+max = 90
+default = 35
+step = 1
+unit = "°"
+
+[[param]]
+key = "radiance"
+label = "Radiance"
+min = -100
+max = 100
+default = 20
+step = 1
+unit = "%"
+
+[[param]]
+key = "evenness"
+label = "Evenness"
+min = -100
+max = 100
+default = 35
+step = 1
+unit = "%"
+
+[[param]]
+key = "amount"
+label = "Amount"
+min = 0
+max = 100
+default = 100
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

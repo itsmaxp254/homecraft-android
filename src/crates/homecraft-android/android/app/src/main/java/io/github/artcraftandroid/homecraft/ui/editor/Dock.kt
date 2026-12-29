@@ -454,6 +454,7 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
         "smart" -> if (!picture) emptyList() else buildList {
             add(Tool("removebg", "Remove BG", LucideIcons.UserRoundX) { vm.clipLevel = "removebg" })
             add(Tool("retouch", "Retouch", LucideIcons.Smile) { vm.panel = Panel.Retouch })
+            add(Tool("skin", "Skin", LucideIcons.Sparkles) { vm.applyLook("homecraft.skin") })
             // a clearer copy, for photos and footage alike
             add(Tool("enhancequality", if (video) "Enhance" else "Photo quality", MaterialIcons.Hd, aliases = listOf("Video quality")) { vm.panel = Panel.Quality })
             // the picture lit again, on the main track as the reference offers it
