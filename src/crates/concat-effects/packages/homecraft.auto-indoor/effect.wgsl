@@ -1,14 +1,24 @@
 struct Params { amount: f32 }
 
-// Tungsten balanced: the yellow cast out, white walls white, skin left alone.
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
-
+    // Auto daylight's recipe: the picture's own strength first, then a soft film curve and a
+    // small per-scene offset. Every look in the family is this, moved only in temperature,
+    // exposure, the two tints and the vignette.
+    let chroma = chroma_of(c.rgb);
+    let vivid = smoothstep(0.18, 0.55, chroma);
+    let skin = skin_mask(c.rgb);
+    let weight = clamp(1.0 - vivid * 0.7 - skin * 0.55, 0.0, 1.0);
     var out = white_balance(c.rgb, 5200.0);
-    out = film_curve(out, 0.10, 0.25);
-    out = contrast(out, 1.08);
-    out = saturation(out, 1.04);
-    out = split_tone(out, vec3<f32>(0.0, 0.0, 0.02), vec3<f32>(0.02, 0.01, -0.01), 0.4);
-
+    out = out * 1.0;
+    out = vibrance(out, 0.50);
+    out = saturation(out, 1.0 + 0.18 * weight);
+    out = contrast(out, 1.14);
+    out = film_curve(out, 0.10, 0.12);
+    out = hsl_band(out, 120.0, 70.0, 0.0, 1.0 + 0.25 * weight, 1.0);
+    out = hsl_band(out, 215.0, 60.0, 0.0, 1.0 + 0.12 * weight, 1.0);
+    out = split_tone(out, vec3<f32>(0.0, 0.0, 0.01), vec3<f32>(0.02, 0.01, -0.01), 0.6);
+    out = vignette(out, uv, 0.06);
+    out = mix(c.rgb, out, weight);
     return vec4<f32>(mix(c.rgb, out, params.amount / 100.0), c.a);
 }
