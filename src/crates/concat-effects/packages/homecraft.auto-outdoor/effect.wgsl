@@ -1,4 +1,4 @@
-struct Params { amount: f32 }
+struct Params { amount: f32, temperature: f32 }
 
 fn effect(uv: vec2<f32>) -> vec4<f32> {
     let c = sample(uv);
@@ -9,7 +9,7 @@ fn effect(uv: vec2<f32>) -> vec4<f32> {
     let vivid = smoothstep(0.18, 0.55, chroma);
     let skin = skin_mask(c.rgb);
     let weight = clamp(1.0 - vivid * 0.7 - skin * 0.55, 0.0, 1.0);
-    var out = white_balance(c.rgb, 6600.0);
+    var out = white_balance(c.rgb, params.temperature);
     out = out * 0.96;
     out = vibrance(out, 0.50);
     out = saturation(out, 1.0 + 0.18 * weight);

@@ -100,9 +100,15 @@ abstract class CargoNdkBuild : DefaultTask() {
         val keep = setOf("libhomecraft_android.so")
         File(out).walk().filter { it.isFile && it.name !in keep }.forEach { it.delete() }
         val runtime = File(runtimeLibs.get())
-        if (runtime.isDirectory && "arm64-v8a" in abis.get()) {
+        // The ABI whose runtime libraries were fetched: arm64 on phones, x86_64 on the emulator.
+        val runtimeAbi = if (runtime.isDirectory) {
+            if ("arm64-v8a" in abis.get()) "arm64-v8a" else abis.get().firstOrNull()
+        } else {
+            null
+        }
+        if (runtimeAbi != null && runtime.isDirectory) {
             runtime.listFiles { f -> f.extension == "so" }.orEmpty().forEach { lib ->
-                lib.copyTo(File(out, "arm64-v8a/${lib.name}"), overwrite = true)
+                lib.copyTo(File(out, "$runtimeAbi/${lib.name}"), overwrite = true)
             }
         }
     }
