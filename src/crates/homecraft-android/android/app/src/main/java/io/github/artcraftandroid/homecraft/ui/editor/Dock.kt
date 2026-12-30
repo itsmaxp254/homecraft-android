@@ -397,6 +397,9 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             Tool("tpl-beat", "Beat cut", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "beat8" }) },
             Tool("tpl-montage", "Montage", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "montage5" }) },
             Tool("tpl-cinema", "Cinematic", LucideIcons.Gauge) { vm.fitTemplate(CLIP_TEMPLATES.first { it.id == "cinematic3" }) },
+            divider("d-reset"),
+            // everything this video has, on it, off - one tap, one undo step
+            Tool("reset", "Reset all", LucideIcons.RotateCcw) { vm.resetAllEffects() },
         )
         "speed" -> listOf(
             Tool("normal", "Normal", LucideIcons.TrendingUp) { vm.panel = Panel.Speed(curve = false) },
@@ -476,8 +479,6 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
         }
         "motion" -> if (!picture) emptyList() else buildList {
             add(keyframes)
-            // last, apart: everything this video has on it, off
-            add(Tool("reset", "Reset", LucideIcons.RotateCcw) { vm.resetAllEffects() })
             add(Tool("brand", "Brand", LucideIcons.Palette) { vm.panel = Panel.Brand })
             if (video) {
                 add(Tool("stabilize", "Stabilize", LucideIcons.Vibrate) { vm.panel = Panel.Stabilize })
