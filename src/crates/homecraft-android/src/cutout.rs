@@ -61,7 +61,9 @@ impl MobileSession {
         let cutout = on.then(|| Cutout {
             mode: CutoutMode::Auto,
             subject: Subject::Auto,
-            feather: 0.002,
+            // a visible softness at the boundary: a fifth of a percent was a hard edge, and the
+            // background showed through it as jaggies
+            feather: 0.008,
             strokes: Vec::new(),
             invert: false,
         });
