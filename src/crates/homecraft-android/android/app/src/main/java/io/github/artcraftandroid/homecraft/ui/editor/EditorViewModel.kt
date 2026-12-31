@@ -1046,12 +1046,14 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
             val added = withContext(Threads.commands) {
                 runCatching {
                     val context = getApplication<Application>()
-                    val file = java.io.File(context.cacheDir, asset)
-                    if (!file.exists() || file.length() == 0L) {
-                        context.assets.open(asset).use { input -> file.outputStream().use { input.copyTo(it) } }
+                    // the clip is copied into the project's own media folder, so the project carries it
+                    val mediaDir = java.io.File(path, "media").apply { mkdirs() }
+                    val target = java.io.File(mediaDir, asset)
+                    if (!target.exists() || target.length() == 0L) {
+                        context.assets.open(asset).use { input -> target.outputStream().use { input.copyTo(it) } }
                     }
-                    val id = s.import(file.absolutePath).id
-                    s.addOverlay(id, 0L)
+                    // the canvas's own background, behind every lane, not an overlay above them
+                    s.setBackground(JSONObject().put("kind", "video").put("path", target.absolutePath).toString())
                 }
             }
             added.onSuccess { view -> applyView(view) }.onFailure { fail(it); return@launch }
