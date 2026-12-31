@@ -12,6 +12,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import io.github.artcraftandroid.homecraft.core.Motion
+import io.github.artcraftandroid.homecraft.core.SpeechListener
 import androidx.lifecycle.viewModelScope
 import io.github.artcraftandroid.homecraft.core.ClipView
 import io.github.artcraftandroid.homecraft.core.MobileSession
