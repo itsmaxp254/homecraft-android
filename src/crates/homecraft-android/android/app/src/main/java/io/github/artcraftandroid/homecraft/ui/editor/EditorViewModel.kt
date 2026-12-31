@@ -1026,6 +1026,32 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
         }
     }
 
+    /**
+     * The bundled fireworks clip laid at the start of the timeline as an overlay, so a cutout of the
+     * person sits over real fireworks rather than a drawn effect. The clip is copied out of the
+     * app's assets on first use and imported like any file.
+     */
+    fun addFireworksBackground() {
+        val s = session ?: return
+        viewModelScope.launch {
+            busy = "Adding fireworks"
+            val result = withContext(Threads.commands) {
+                runCatching {
+                    val context = getApplication<Application>()
+                    val file = java.io.File(context.cacheDir, "fireworks.mp4")
+                    if (!file.exists() || file.length() == 0L) {
+                        context.assets.open("fireworks.mp4").use { input -> file.outputStream().use { input.copyTo(it) } }
+                    }
+                    val id = s.import(file.absolutePath).id
+                    s.addOverlay(id, 0L)
+                }
+            }
+            busy = null
+            result.onSuccess { view -> applyView(view) }
+            result.onFailure { fail(it) }
+        }
+    }
+
     /** Puts one look on the clip under the playhead (or the selected one), keeping what it wears. */
     fun applyLook(id: String, gesture: String = "look") {
         val clip = selectedClip ?: timeline?.rows?.firstOrNull()?.clips?.firstOrNull { c ->

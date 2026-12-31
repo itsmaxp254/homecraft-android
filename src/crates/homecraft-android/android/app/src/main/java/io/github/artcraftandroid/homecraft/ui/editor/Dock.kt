@@ -385,6 +385,8 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             Tool("auto-food", "Auto food", LucideIcons.Palette) { vm.applyLook("homecraft.auto-food") },
             Tool("auto-indoor", "Auto indoor", LucideIcons.SunMedium) { vm.applyLook("homecraft.auto-indoor") },
             Tool("auto-sunset", "Auto sunset", LucideIcons.Clapperboard) { vm.applyLook("homecraft.auto-sunset") },
+            // the real fireworks clip, laid behind the video
+            Tool("fireworks-bg", "Fireworks", LucideIcons.Star) { vm.addFireworksBackground() },
 
             divider("d-auto"),
             // speed ramps: the whole video retimed and cut, one undo step
