@@ -1033,9 +1033,14 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
      */
     fun addFireworksBackground() {
         val s = session ?: return
+        val clip = mainClipAtPlayhead() ?: selectedClip ?: run {
+            message = "Put the playhead on a clip first"
+            return
+        }
         viewModelScope.launch {
             busy = "Adding fireworks"
-            val result = withContext(Threads.commands) {
+            // 1) the clip, behind everything
+            val added = withContext(Threads.commands) {
                 runCatching {
                     val context = getApplication<Application>()
                     val file = java.io.File(context.cacheDir, "fireworks.mp4")
@@ -1046,9 +1051,33 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
                     s.addOverlay(id, 0L)
                 }
             }
-            busy = null
-            result.onSuccess { view -> applyView(view) }
-            result.onFailure { fail(it) }
+            added.onSuccess { view -> applyView(view) }.onFailure { fail(it); return@launch }
+            // 2) the person taken off their own background, so the fireworks show behind them
+            busy = "Removing the background"
+            val listener = object : SpeechListener {
+                override fun onProgress(fraction: Float, stage: String) {
+                    busy = if (stage == "download") "Downloading the model" else "Removing the background"
+                }
+
+                override fun onDone(result: TimelineView?) {
+                    viewModelScope.launch {
+                        busy = null
+                        result?.let { applyView(it) }
+                        message = "Fireworks behind you"
+                    }
+                }
+
+                override fun onFailed(message: String) {
+                    viewModelScope.launch {
+                        busy = null
+                        this@EditorViewModel.message = message
+                    }
+                }
+            }
+            withContext(Threads.commands) {
+                runCatching { s.removeBackground(clip.id, true, listener) }
+                    .onFailure { error -> busy = null; fail(error) }
+            }
         }
     }
 
