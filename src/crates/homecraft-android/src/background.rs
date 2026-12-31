@@ -40,6 +40,8 @@ enum Background {
     Color { color: String },
     /// A picture file, filling the frame.
     Image { path: String },
+    /// A video file, filling the frame: the ground a cut-out subject stands on.
+    Video { path: String },
     /// None for this clip, whatever the project's is.
     None,
 }
@@ -200,6 +202,20 @@ pub(crate) fn add(
                         clip.duration,
                         settings,
                     ));
+                }
+            }
+            Background::Video { path } => {
+                // a video's size, probed once, and laid under the clip as video rather than still
+                let size = *sizes.entry(path.clone()).or_insert_with(|| {
+                    concat_host::media::probe(path)
+                        .ok()
+                        .and_then(|info| info.video)
+                        .map(|video| (video.width, video.height))
+                });
+                if let Some((w, h)) = size {
+                    let mut ground = filling(path.clone(), w, h, clip.start, clip.duration, settings);
+                    ground.kind = ClipKind::Video;
+                    under.push(ground);
                 }
             }
             Background::None => {}
