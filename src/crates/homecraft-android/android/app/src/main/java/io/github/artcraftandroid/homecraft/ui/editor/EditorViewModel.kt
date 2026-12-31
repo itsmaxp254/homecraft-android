@@ -1053,6 +1053,9 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
     /** Sets [clip]'s opacity, 0 to 1: on its key under the playhead where it is keyframed. */
     fun setOpacity(clip: ClipView, value: Double, gesture: String? = null) = setKeyed(clip, "opacity", value, gesture)
 
+    /** Sets [clip]'s size, 1 as placed - how big a reel effect or title is drawn. */
+    fun setScale(clip: ClipView, value: Double, gesture: String? = null) = setKeyed(clip, "scale", value, gesture)
+
     /** Sets [clip]'s volume, 1 as recorded: on its key under the playhead where it is keyframed. */
     fun setVolume(clip: ClipView, value: Double, gesture: String? = null) = setKeyed(clip, "volume", value, gesture)
 

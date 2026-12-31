@@ -256,6 +256,11 @@ fun ReelFxPanel(vm: EditorViewModel) {
                     ValueSlider(e.optDouble("end").toFloat(), 0f..lengthS.toFloat(), { "%.1fs".format(it) },
                         { v -> change("reelfx-end") { it.put("end", v.toDouble().coerceAtLeast(it.optDouble("start") + 0.2)) } }, { vm.endGesture() }, title = "End")
                 }
+                if (layer) {
+                    // how big the effect is drawn, as a title's size is: keyed like any property
+                    ValueSlider(100f, 25f..300f, { "${it.toInt()}%" },
+                        { v -> vm.setScale(c, v / 100.0, "reelfx-size") }, { vm.endGesture() }, title = "Size")
+                }
                 val opts = e.optJSONObject("options")
                 // typing is one undo step per field, ended when the field is left; a tap is a step of its own
                 fun set(key: String, v: String, gesture: String? = null) = change(gesture) {
@@ -449,7 +454,11 @@ fun ReelWordsBox(vm: EditorViewModel) {
     if (id == null || e == null) { ReelWords.open = false; return }
     val name = e.optString("fx")
     val default = remember(name) { runCatching { reelSettings(name) }.getOrDefault(emptyList()).firstOrNull { it.key == TEXT }?.defaultValue.orEmpty() }
-    val now = e.optJSONObject("options")?.optString(TEXT).orEmpty().ifEmpty { default }
+    val raw = e.optJSONObject("options")?.optString(TEXT).orEmpty()
+    // A blank glyph is how "cleared" is held: removing the words would let the effect put its
+    // built-in words back, which read as the box refilling itself.
+    val cleared = " "
+    val now = if (raw == cleared) "" else raw.ifEmpty { default }
     var text by remember(id) { mutableStateOf(now.replace("|", "\n")) }
     val focus = remember { androidx.compose.ui.focus.FocusRequester() }
     LaunchedEffect(id) { runCatching { focus.requestFocus() } }
@@ -465,7 +474,7 @@ fun ReelWordsBox(vm: EditorViewModel) {
                     list.firstOrNull()?.let { first ->
                         val o = first.optJSONObject("options") ?: JSONObject()
                         val joined = v.split('\n').joinToString("|") { it.replace("|", "") }
-                        if (joined.isBlank()) o.remove(TEXT) else o.put(TEXT, joined)
+                        if (joined.isBlank()) o.put(TEXT, cleared) else o.put(TEXT, joined)
                         first.put("options", o)
                         setReelFx(vm, id, list, "reelfx-words")
                     }
