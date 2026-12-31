@@ -1,0 +1,47 @@
+format = 2
+
+# HomeCraft's fireworks: bursts of sparks over the picture, each with its own moment.
+
+[effect]
+id = "homecraft.fireworks"
+name = "Fireworks"
+version = 1
+kind = "effect"
+category = "Celebrate"
+order = 70
+intensity = "amount"
+description = "Bursts of golden sparks across the picture, flying out and falling, each with its own moment and colour."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 0
+max = 100
+default = 55
+step = 1
+unit = "%"
+
+[[param]]
+key = "speed"
+label = "Speed"
+type = "int"
+min = 0
+max = 100
+default = 55
+step = 1
+unit = "%"
+
+[[param]]
+key = "size"
+label = "Size"
+type = "int"
+min = 0
+max = 100
+default = 50
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

@@ -256,11 +256,9 @@ fun ReelFxPanel(vm: EditorViewModel) {
                     ValueSlider(e.optDouble("end").toFloat(), 0f..lengthS.toFloat(), { "%.1fs".format(it) },
                         { v -> change("reelfx-end") { it.put("end", v.toDouble().coerceAtLeast(it.optDouble("start") + 0.2)) } }, { vm.endGesture() }, title = "End")
                 }
-                if (layer) {
-                    // how big the effect is drawn, as a title's size is: keyed like any property
-                    ValueSlider(100f, 25f..300f, { "${it.toInt()}%" },
-                        { v -> vm.setScale(c, v / 100.0, "reelfx-size") }, { vm.endGesture() }, title = "Size")
-                }
+                // how big the effect is drawn, on a layer or on the clip itself: keyed like any property
+                ValueSlider(100f, 25f..300f, { "${it.toInt()}%" },
+                    { v -> vm.setScale(c, v / 100.0, "reelfx-size") }, { vm.endGesture() }, title = "Size")
                 val opts = e.optJSONObject("options")
                 // typing is one undo step per field, ended when the field is left; a tap is a step of its own
                 fun set(key: String, v: String, gesture: String? = null) = change(gesture) {
