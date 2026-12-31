@@ -8,7 +8,7 @@ name = "Auto · night"
 version = 1
 kind = "filter"
 category = "Auto"
-order = 2
+order = 3
 intensity = "amount"
 description = "Night lifted without noise: shadows up, highlights cool, colour held."
 

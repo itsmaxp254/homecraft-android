@@ -290,6 +290,22 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
                             .clickable { importLook.launch(arrayOf("*/*")) },
                         contentAlignment = Alignment.Center,
                     ) { Glyph(LucideIcons.Upload, Palette.DockText, size = 16.dp, description = "Import a .cube look") }
+                    // the look only: Adjust's sliders, skin, effects and layers stay as they are
+                    Box(
+                        Modifier.padding(start = 8.dp).size(60.dp, 32.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF3A3A3A))
+                            .clickable(enabled = clip != null) {
+                                clip?.let { c ->
+                                    val chain = vm.clipJson(c.id)?.optJSONArray("videoEffects") ?: JSONArray()
+                                    val kept = JSONArray()
+                                    for (i in 0 until chain.length()) {
+                                        val link = chain.getJSONObject(i)
+                                        if (link.optString("id") !in ids) kept.put(link)
+                                    }
+                                    vm.patch(c.id, JSONObject().put("videoEffects", kept), "reset-filter")
+                                }
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) { Text("Reset", style = Type.Small.copy(fontSize = 11.sp)) }
                     KeptTab(keptTab) { keptTab = true }
                     Box(Modifier.weight(1f)) { Tabs(categories, if (keptTab) -1 else category) { category = it; keptTab = false } }
                 }

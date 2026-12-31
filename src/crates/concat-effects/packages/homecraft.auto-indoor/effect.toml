@@ -8,7 +8,7 @@ name = "Auto · indoor"
 version = 1
 kind = "filter"
 category = "Auto"
-order = 4
+order = 5
 intensity = "amount"
 description = "Tungsten balanced: the yellow cast out, white walls white, skin left alone."
 

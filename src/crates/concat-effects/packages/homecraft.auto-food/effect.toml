@@ -8,7 +8,7 @@ name = "Auto · food"
 version = 1
 kind = "filter"
 category = "Auto"
-order = 3
+order = 4
 intensity = "amount"
 description = "Warm and rich where food lives: reds and oranges first, cool plate behind."
 

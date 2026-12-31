@@ -8,7 +8,7 @@ name = "Auto · portrait"
 version = 1
 kind = "filter"
 category = "Auto"
-order = 1
+order = 2
 intensity = "amount"
 description = "Faces first: soft contrast, warm skin held, background settled."
 

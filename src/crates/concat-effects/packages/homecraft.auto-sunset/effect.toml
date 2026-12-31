@@ -8,7 +8,7 @@ name = "Auto · sunset"
 version = 1
 kind = "filter"
 category = "Auto"
-order = 5
+order = 6
 intensity = "amount"
 description = "Golden hour held: warm highs, magenta air, cool floor for contrast."
 

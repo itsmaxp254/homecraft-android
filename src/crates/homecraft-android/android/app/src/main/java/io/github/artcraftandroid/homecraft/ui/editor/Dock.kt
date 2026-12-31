@@ -385,8 +385,7 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             Tool("auto-food", "Auto food", LucideIcons.Palette) { vm.applyLook("homecraft.auto-food") },
             Tool("auto-indoor", "Auto indoor", LucideIcons.SunMedium) { vm.applyLook("homecraft.auto-indoor") },
             Tool("auto-sunset", "Auto sunset", LucideIcons.Clapperboard) { vm.applyLook("homecraft.auto-sunset") },
-            // colour space: HLG (HDR) into Rec.709 SDR, graded as a camera file rather than as gamma
-            Tool("cst-hlg", "CST · HLG→709", LucideIcons.Layers) { vm.applyLook("homecraft.cst-hlg-709") },
+
             divider("d-auto"),
             // speed ramps: the whole video retimed and cut, one undo step
             Tool("ramp-snap", "Snap ramp", LucideIcons.Gauge) { vm.applyRamps(RAMP_TEMPLATES.first { it.id == "snap" }) },

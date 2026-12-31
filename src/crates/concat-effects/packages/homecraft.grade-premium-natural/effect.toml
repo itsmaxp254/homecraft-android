@@ -9,7 +9,7 @@ name = "Premium Natural"
 version = 1
 kind = "filter"
 category = "Auto"
-order = 4
+order = 10
 intensity = "amount"
 description = "Balanced and clean: true white, gentle curve, colour kept honest."
 

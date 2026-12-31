@@ -9,7 +9,7 @@ name = "Modern Cinematic"
 version = 1
 kind = "filter"
 category = "Auto"
-order = 1
+order = 7
 intensity = "amount"
 description = "Teal shadows, warm skin, deep sky: the reference's first tile."
 

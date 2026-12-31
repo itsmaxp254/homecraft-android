@@ -9,7 +9,7 @@ name = "Warm Film Look"
 version = 1
 kind = "filter"
 category = "Auto"
-order = 2
+order = 8
 intensity = "amount"
 description = "Golden light, milky blacks, a film print's warmth."
 

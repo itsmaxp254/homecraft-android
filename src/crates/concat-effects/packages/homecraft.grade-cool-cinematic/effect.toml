@@ -9,7 +9,7 @@ name = "Cool Cinematic"
 version = 1
 kind = "filter"
 category = "Auto"
-order = 3
+order = 9
 intensity = "amount"
 description = "Steel shadows, held colour, hard clean contrast."
 
