@@ -1040,13 +1040,15 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
         }
         viewModelScope.launch {
             busy = "Adding fireworks"
+            // a tall project takes the portrait clip, a wide one the landscape clip
+            val asset = if ((timeline?.height ?: 0u) > (timeline?.width ?: 0u)) "fireworks-portrait.mp4" else "fireworks.mp4"
             // 1) the clip, behind everything
             val added = withContext(Threads.commands) {
                 runCatching {
                     val context = getApplication<Application>()
-                    val file = java.io.File(context.cacheDir, "fireworks.mp4")
+                    val file = java.io.File(context.cacheDir, asset)
                     if (!file.exists() || file.length() == 0L) {
-                        context.assets.open("fireworks.mp4").use { input -> file.outputStream().use { input.copyTo(it) } }
+                        context.assets.open(asset).use { input -> file.outputStream().use { input.copyTo(it) } }
                     }
                     val id = s.import(file.absolutePath).id
                     s.addOverlay(id, 0L)
