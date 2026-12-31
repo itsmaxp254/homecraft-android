@@ -671,6 +671,9 @@ private fun ownTools(vm: EditorViewModel, clip: ClipView, row: RowKind): List<To
             add(drawer("smart", "Smart", LucideIcons.WandSparkles))
             add(drawer("motion", "Motion", LucideIcons.Spline))
             if (video) add(drawer("sound", "Sound", LucideIcons.AudioLines))
+            // the last thing in the row: everything off this video, in one undo step
+            add(divider("d-resetroot"))
+            add(Tool("resetall", "Reset", LucideIcons.RotateCcw) { vm.resetAllEffects() })
         }
         "audio" -> listOf(
             Tool("volume", "Volume", LucideIcons.Volume2) { vm.panel = Panel.Volume },
