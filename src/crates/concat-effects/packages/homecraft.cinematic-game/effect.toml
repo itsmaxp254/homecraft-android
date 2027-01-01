@@ -28,7 +28,7 @@ label = "Tone"
 type = "int"
 min = 0
 max = 100
-default = 60
+default = 65
 step = 1
 unit = "%"
 
@@ -38,7 +38,7 @@ label = "Teal / Amber"
 type = "int"
 min = 0
 max = 100
-default = 60
+default = 65
 step = 1
 unit = "%"
 
@@ -48,7 +48,7 @@ label = "Halation"
 type = "int"
 min = 0
 max = 100
-default = 35
+default = 45
 step = 1
 unit = "%"
 
