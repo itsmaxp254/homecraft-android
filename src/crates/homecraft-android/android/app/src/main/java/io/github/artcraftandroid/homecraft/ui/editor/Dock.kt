@@ -387,6 +387,8 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             Tool("auto-sunset", "Auto sunset", LucideIcons.Clapperboard) { vm.applyLook("homecraft.auto-sunset") },
             // the real fireworks clip, laid behind the video
             Tool("fireworks-bg", "Fireworks", LucideIcons.Star) { vm.addFireworksBackground() },
+            // contrast-adaptive sharpening, the visible half of a "DLSS" look
+            Tool("detail", "Detail", LucideIcons.Sparkles) { vm.applyLook("homecraft.detail") },
 
             divider("d-auto"),
             // speed ramps: the whole video retimed and cut, one undo step
