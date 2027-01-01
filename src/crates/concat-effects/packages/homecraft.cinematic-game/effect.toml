@@ -1,0 +1,77 @@
+format = 2
+
+# HomeCraft's cinematic look for game footage: a film curve, teal and amber, halation, grain.
+
+[effect]
+id = "homecraft.cinematic-game"
+name = "Cinematic Game"
+version = 1
+kind = "filter"
+category = "Cinematic"
+order = 0
+intensity = "amount"
+description = "Game footage as film: rolled highlights, teal shadows and amber windows, a little halation and grain, and an optional 2.39 letterbox."
+
+[[param]]
+key = "amount"
+label = "Amount"
+type = "int"
+min = 0
+max = 100
+default = 85
+step = 1
+unit = "%"
+
+[[param]]
+key = "tone"
+label = "Tone"
+type = "int"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "split"
+label = "Teal / Amber"
+type = "int"
+min = 0
+max = 100
+default = 60
+step = 1
+unit = "%"
+
+[[param]]
+key = "halation"
+label = "Halation"
+type = "int"
+min = 0
+max = 100
+default = 35
+step = 1
+unit = "%"
+
+[[param]]
+key = "grain"
+label = "Grain"
+type = "int"
+min = 0
+max = 100
+default = 8
+step = 1
+unit = "%"
+
+[[param]]
+key = "letterbox"
+label = "Letterbox"
+type = "int"
+min = 0
+max = 100
+default = 0
+step = 1
+unit = "%"
+
+[wgsl]
+entry = "effect.wgsl"
+space = "display"

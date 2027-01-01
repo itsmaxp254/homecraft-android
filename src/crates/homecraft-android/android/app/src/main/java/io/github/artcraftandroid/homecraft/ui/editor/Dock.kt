@@ -391,6 +391,8 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             Tool("detail", "Detail", LucideIcons.Sparkles) { vm.applyLook("homecraft.detail") },
             // detail, chroma clean-up and colour in one pass
             Tool("dlss5", "DLSS 5 style", LucideIcons.Layers) { vm.applyLook("homecraft.dlss5") },
+            // game footage graded as film: curve, teal and amber, halation, grain, letterbox
+            Tool("cinegame", "Cinematic Game", LucideIcons.Clapperboard) { vm.applyLook("homecraft.cinematic-game") },
 
             divider("d-auto"),
             // speed ramps: the whole video retimed and cut, one undo step
