@@ -389,6 +389,8 @@ private fun clipSubTools(vm: EditorViewModel, clip: ClipView, row: RowKind, leve
             Tool("fireworks-bg", "Fireworks", LucideIcons.Star) { vm.addFireworksBackground() },
             // contrast-adaptive sharpening, the visible half of a "DLSS" look
             Tool("detail", "Detail", LucideIcons.Sparkles) { vm.applyLook("homecraft.detail") },
+            // detail, chroma clean-up and colour in one pass
+            Tool("dlss5", "DLSS 5 style", LucideIcons.Layers) { vm.applyLook("homecraft.dlss5") },
 
             divider("d-auto"),
             // speed ramps: the whole video retimed and cut, one undo step
