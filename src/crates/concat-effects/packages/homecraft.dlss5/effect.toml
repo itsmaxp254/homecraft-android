@@ -18,7 +18,7 @@ label = "Amount"
 type = "int"
 min = 0
 max = 100
-default = 80
+default = 95
 step = 1
 unit = "%"
 
@@ -28,7 +28,7 @@ label = "Detail"
 type = "int"
 min = 0
 max = 100
-default = 65
+default = 85
 step = 1
 unit = "%"
 
@@ -38,7 +38,7 @@ label = "Color"
 type = "int"
 min = 0
 max = 100
-default = 60
+default = 75
 step = 1
 unit = "%"
 
@@ -48,7 +48,7 @@ label = "Clean"
 type = "int"
 min = 0
 max = 100
-default = 40
+default = 45
 step = 1
 unit = "%"
 
